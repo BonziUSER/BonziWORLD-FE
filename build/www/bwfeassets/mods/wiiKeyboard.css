@@ -1,0 +1,14 @@
+#wiiopera { text-align: left; margin: 1cm; }
+.orb { background-image: radial-gradient(turquoise, royalblue); outline: none; border-radius: 50%; border: 2px solid cornflowerblue; }
+.orbinner { background: silver; text-align: left; position: relative; }
+#searchKey { background: #fff9ff; text-align: center; }
+#searchKB { background: white; color: royalblue; border: 4px groove cornflowerblue; outline-color: blue; border-radius: 5px;}
+#searchKB::placeholder { color: blue; }
+#startpage { font-size: 30px; font-weight: bold;}
+#operaifm { border: none; text-align: center; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+.wiibutton { background-image: linear-gradient(to bottom right, white, silver); border: 3px solid cornflowerblue; padding: 10px 40px; border-radius: 25px; display: inline; font-size: 30px; outline-color: cyan; outline: none; transition: 0.1s; }
+.wiibutton:hover { background-image: linear-gradient(to bottom right, white, silver); border: 3px solid cornflowerblue; padding: 10px 40px; border-radius: 25px; display: inline; font-size: 30px; outline-color: cyan; outline: none; filter: brightness(1.1); }
+.wiibutton:active { background-image: linear-gradient(to bottom right, white, silver); border: 3px solid cornflowerblue; padding: 10px 40px; border-radius: 25px; display: inline; font-size: 28px; outline-color: cyan; outline: none; filter: brightness(0.9); }
+.wiiky { background: radial-gradient(ellipse at top, white, transparent), radial-gradient(ellipse at left, grey, transparent), radial-gradient(ellipse at right, silver, transparent); color: black; font-size: 20px; border: 2px groove silver; outline: none; border-radius: 5px; padding: 5px 10px; transition: 0.05s; position: relative; }
+.wiiky:hover { background: radial-gradient(ellipse at top, pink, transparent), radial-gradient(ellipse at left, purple, transparent), radial-gradient(ellipse at right, hotpink, transparent); color: black; font-size: 20px; border: 2px groove silver; outline: none; border-radius: 5px; padding: 5px 10px; transform: scale(1.2); }
+.wiiky:active { background: radial-gradient(ellipse at top, pink, transparent), radial-gradient(ellipse at left, purple, transparent), radial-gradient(ellipse at right, hotpink, transparent); color: black; font-size: 20px; border: 2px groove silver; outline: none; border-radius: 5px; padding: 5px 10px; filter: brightness(0.7); transform: scale(0.9);}

